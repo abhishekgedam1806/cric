@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Operating Center | Noob's Cricboard</title>
+    <link rel="icon" href="assets/images/logo.png">
+    <link rel="stylesheet" href="assets/admin-style.css?v=1.0.5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <i class="fas fa-shield-halved fs-3 me-2"></i>
+                <div class="brand-title">
+                    NOOB'S
+                    <div class="brand-subtitle">CRICBOARD</div>
+                </div>
+            </div>
+
+            <nav class="admin-sidebar-menu">
+                <a href="javascript:void(0)" id="menu-dashboard" class="admin-menu-item" onclick="loadAdminDashboard()">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+
+                <div class="menu-section-label">Management</div>
+                <a href="javascript:void(0)" id="menu-users" class="admin-menu-item" onclick="loadAdminUsers()">
+                    <i class="fas fa-users-gear"></i> Users
+                </a>
+                <a href="javascript:void(0)" id="menu-teams" class="admin-menu-item" onclick="loadAdminTeams()">
+                    <i class="fas fa-users-rectangle"></i> Teams
+                </a>
+                <a href="javascript:void(0)" id="menu-matches" class="admin-menu-item" onclick="loadAdminMatches()">
+                    <i class="fas fa-cricket-bat-ball"></i> Matches
+                </a>
+                <a href="javascript:void(0)" id="menu-tournaments" class="admin-menu-item" onclick="loadAdminTournaments()">
+                    <i class="fas fa-trophy"></i> Tournaments
+                </a>
+                <a href="javascript:void(0)" id="menu-venues" class="admin-menu-item" onclick="loadAdminVenues()">
+                    <i class="fas fa-map-location-dot"></i> Venues
+                </a>
+                <a href="javascript:void(0)" id="menu-approvals" class="admin-menu-item" onclick="loadAdminApprovals()">
+                    <i class="fas fa-square-check"></i> Approvals Queue
+                </a>
+
+                <div class="menu-section-label">Content & Control</div>
+                <a href="javascript:void(0)" id="menu-announcements" class="admin-menu-item" onclick="loadAdminAnnouncements()">
+                    <i class="fas fa-bullhorn"></i> Announcements
+                </a>
+                <a href="javascript:void(0)" id="menu-banners" class="admin-menu-item" onclick="loadAdminBanners()">
+                    <i class="fas fa-image"></i> Banners
+                </a>
+                <a href="javascript:void(0)" id="menu-reports" class="admin-menu-item" onclick="loadAdminReports()">
+                    <i class="fas fa-triangle-exclamation"></i> Reports
+                </a>
+
+                <div class="menu-section-label">System</div>
+                <a href="javascript:void(0)" id="menu-roles" class="admin-menu-item" onclick="loadAdminRoles()">
+                    <i class="fas fa-key"></i> Roles & Perms
+                </a>
+                <a href="javascript:void(0)" id="menu-settings" class="admin-menu-item" onclick="loadAdminSettings()">
+                    <i class="fas fa-sliders"></i> Settings
+                </a>
+                <a href="javascript:void(0)" id="menu-broadcast" class="admin-menu-item" onclick="loadAdminBroadcast()">
+                    <i class="fas fa-envelope-open-text"></i> Email & SMS
+                </a>
+                <a href="javascript:void(0)" id="menu-logs" class="admin-menu-item" onclick="loadAdminLogs()">
+                    <i class="fas fa-list-check"></i> Activity Log
+                </a>
+                <a href="javascript:void(0)" id="menu-errors" class="admin-menu-item" onclick="loadAdminErrors()">
+                    <i class="fas fa-bug"></i> System Errors
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <button type="button" class="btn-admin-logout" onclick="logoutAdmin()">
+                    <i class="fas fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Display Frame -->
+        <main class="admin-main">
+            <!-- Header Topbar -->
+            <header class="admin-topbar">
+                <div class="admin-breadcrumbs">
+                    <h5 class="fw-bold text-capitalize" style="font-size: 1.1rem;" id="admin-current-module">Dashboard Overview</h5>
+                    <p style="font-size: 11px;"><span id="admin-role-breadcrumbs">Super Admin</span> &gt; Management</p>
+                </div>
+
+                <div class="admin-topbar-actions">
+                    <div class="admin-search-wrapper">
+                        <i class="fas fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search users, matches, venues...">
+                        <span class="kbd-shortcut">Ctrl /</span>
+                    </div>
+
+                    <button type="button" class="admin-notif-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-badge">3</span>
+                    </button>
+
+                    <div class="admin-user-profile">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80&q=80" id="admin-header-avatar" alt="Avatar">
+                        <div class="admin-user-info">
+                            <span class="profile-name" id="admin-profile-name">Super Admin</span>
+                            <span class="profile-status">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Subviews Viewport -->
+            <div class="admin-viewport" id="admin-viewport"></div>
+        </main>
+    </div>
+
+    <script src="assets/bootstrap.bundle.min.js"></script>
+    <script src="app/admin-route.js?v=1.0.5"></script>
+    <script>
+        // Start administrative session and load default dashboard
+        if (checkAdminSession()) {
+            loadAdminDashboard();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<div class="animate-fade-in" style="padding: 16px 0;">
+
+	<!-- Live Tournament Hero Banner (Carousel) -->
+	<div class="hero-carousel-container" id="hero-banner-carousel">
+		<!-- Slide 1: Nagpur Premier League -->
+		<div class="hero-banner-slide active" style="background-image: url('https://images.unsplash.com/photo-1540747737956-37872404f802?auto=format&fit=crop&w=800&q=80');">
+			<div class="hero-banner-overlay"></div>
+			<div class="hero-banner-content">
+				<div class="hero-banner-left">
+					<span class="hero-live-badge"><i class="fas fa-circle-dot fa-beat me-1"></i> LIVE</span>
+					<div>
+						<h3 class="hero-banner-title">Nagpur Premier League</h3>
+						<p class="hero-banner-details">32 Teams • T20 Format</p>
+					</div>
+					<div class="hero-banner-location"><i class="fas fa-location-dot me-1"></i> VCA Stadium, Nagpur</div>
+				</div>
+				<div class="hero-banner-right">
+					<img src="https://images.unsplash.com/photo-1594470117754-e3478a8767ec?auto=format&fit=crop&w=150&q=80" class="hero-trophy-img" alt="Trophy">
+				</div>
+			</div>
+		</div>
+
+		<!-- Slide 2: Nagpur Corporate Cricket Championship -->
+		<div class="hero-banner-slide" style="background-image: url('https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80');">
+			<div class="hero-banner-overlay"></div>
+			<div class="hero-banner-content">
+				<div class="hero-banner-left">
+					<span class="hero-live-badge" style="background-color: #f59e0b;"><i class="far fa-calendar-days me-1"></i> UPCOMING</span>
+					<div>
+						<h3 class="hero-banner-title">Nagpur Corporate Cup</h3>
+						<p class="hero-banner-details">24 Teams • T20 Format</p>
+					</div>
+					<div class="hero-banner-location"><i class="fas fa-location-dot me-1"></i> Mecosabag Ground</div>
+				</div>
+				<div class="hero-banner-right">
+					<img src="https://images.unsplash.com/photo-1594470117754-e3478a8767ec?auto=format&fit=crop&w=150&q=80" class="hero-trophy-img" alt="Trophy">
+				</div>
+			</div>
+		</div>
+
+		<!-- Slide 3: Nagpur Under-19 Championship -->
+		<div class="hero-banner-slide" style="background-image: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80');">
+			<div class="hero-banner-overlay" style="background: linear-gradient(135deg, rgba(29, 78, 216, 0.95) 0%, rgba(30, 64, 175, 0.7) 100%);"></div>
+			<div class="hero-banner-content">
+				<div class="hero-banner-left">
+					<span class="hero-live-badge"><i class="fas fa-circle-dot fa-beat me-1"></i> LIVE</span>
+					<div>
+						<h3 class="hero-banner-title">Nagpur Junior Trophy</h3>
+						<p class="hero-banner-details">16 Teams • T10 Format</p>
+					</div>
+					<div class="hero-banner-location"><i class="fas fa-location-dot me-1"></i> Reshimbagh Ground</div>
+				</div>
+				<div class="hero-banner-right">
+					<img src="https://images.unsplash.com/photo-1594470117754-e3478a8767ec?auto=format&fit=crop&w=150&q=80" class="hero-trophy-img" alt="Trophy">
+				</div>
+			</div>
+		</div>
+
+		<!-- Dots -->
+		<div class="carousel-dots">
+			<span class="carousel-dot active" onclick="setHeroSlide(0)"></span>
+			<span class="carousel-dot" onclick="setHeroSlide(1)"></span>
+			<span class="carousel-dot" onclick="setHeroSlide(2)"></span>
+		</div>
+	</div>
+
+	<!-- 1. QUICK ACTIONS (2x2 Grid) -->
+	<h5 class="mockup-section-title px-1">QUICK ACTIONS</h5>
+	<div class="mockup-quick-grid">
+		<!-- New Match -->
+		<div class="mockup-quick-card" onclick="newMatch()">
+			<div class="mockup-quick-circle mockup-circle-red">
+				<i class="fa-solid fa-plus text-white" style="font-size: 14px;"></i>
+			</div>
+			<div class="mockup-quick-title">New Match</div>
+			<div class="mockup-quick-subtitle">Start scoring</div>
+		</div>
+		
+		<!-- Tournament -->
+		<div class="mockup-quick-card" onclick="loadTournaments()">
+			<div class="mockup-quick-circle mockup-circle-yellow">
+				<i class="fa-solid fa-trophy text-white" style="font-size: 14px;"></i>
+			</div>
+			<div class="mockup-quick-title">Tournament</div>
+			<div class="mockup-quick-subtitle">View leagues</div>
+		</div>
+		
+		<!-- Teams -->
+		<div class="mockup-quick-card" onclick="loadTeams()">
+			<div class="mockup-quick-circle mockup-circle-green">
+				<i class="fa-solid fa-users text-white" style="font-size: 14px;"></i>
+			</div>
+			<div class="mockup-quick-title">Teams</div>
+			<div class="mockup-quick-subtitle">Roster profiles</div>
+		</div>
+		
+		<!-- Resume Match -->
+		<div class="mockup-quick-card" onclick="resumeLastMatch()">
+			<div class="mockup-quick-circle mockup-circle-blue">
+				<i class="fa-solid fa-rotate-left text-white" style="font-size: 14px;"></i>
+			</div>
+			<div class="mockup-quick-title">Resume Match</div>
+			<div class="mockup-quick-subtitle">Load last state</div>
+		</div>
+	</div>
+
+	<!-- 2. Recent Matches (Horizontal Scroll) -->
+	<div class="d-flex justify-content-between align-items-center mb-3 px-1">
+		<h5 class="fw-bold mb-0 text-dark" style="font-size: 15px;">Recent Matches</h5>
+		<a href="javascript:void(0)" onclick="loadHistory()" class="text-decoration-none text-danger fw-bold small" style="color: #E53935 !important;">View All</a>
+	</div>
+	
+	<div class="mockup-recent-wrapper" id="recent-matches-scroll-container">
+		<!-- Loaded dynamically from route.js -->
+		<div class="text-center py-4 text-muted w-100">
+			<i class="fas fa-circle-notch fa-spin me-2"></i> Loading recent matches...
+		</div>
+	</div>
+
+	<!-- 3. Top Performers (Man of the Match) -->
+	<div class="px-1 mt-2">
+		<h5 class="fw-bold mb-3 text-dark" style="font-size: 15px; text-align: left;">Top Performers</h5>
+		<div class="mockup-performers-wrapper" id="top-performers-container">
+			<!-- Loaded dynamically from route.js -->
+			<div class="text-center py-4 text-muted w-100">
+				<i class="fas fa-circle-notch fa-spin me-2"></i> Loading top performers...
+			</div>
+		</div>
+	</div>
+
+</div>

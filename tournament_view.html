@@ -1,0 +1,98 @@
+<div class="animate-fade-in">
+    <!-- Back Button & Header -->
+    <div class="d-flex align-items-center mb-3">
+        <button class="btn btn-light rounded-circle shadow-sm me-3" onclick="loadTournaments()" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-arrow-left text-secondary"></i>
+        </button>
+        <div>
+            <h4 class="fw-bold mb-0" id="tourn-det-name">Summer Cup 2024</h4>
+            <small class="text-muted" id="tourn-det-sub">Greenfield Cricket Ground</small>
+        </div>
+    </div>
+
+    <!-- Inner View Tabs matching image 8 and 9 -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white overflow-hidden">
+        <div class="d-flex text-center bg-light border-bottom overflow-x-auto" style="-webkit-overflow-scrolling: touch;">
+            <a href="javascript:void(0)" class="flex-fill py-3 px-3 fw-bold text-decoration-none text-muted" id="t-tab-overview" onclick="switchTournInnerTab('overview')">Overview</a>
+            <a href="javascript:void(0)" class="flex-fill py-3 px-3 fw-bold text-decoration-none border-bottom border-3 text-danger border-danger" id="t-tab-fixtures" onclick="switchTournInnerTab('fixtures')">Fixtures</a>
+            <a href="javascript:void(0)" class="flex-fill py-3 px-3 fw-bold text-decoration-none text-muted" id="t-tab-points" onclick="switchTournInnerTab('points')">Points Table</a>
+            <a href="javascript:void(0)" class="flex-fill py-3 px-3 fw-bold text-decoration-none text-muted" id="t-tab-teams" onclick="switchTournInnerTab('teams')">Teams</a>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <div class="tourn-inner-pane d-none" id="t-pane-overview">
+        <div class="cric-card p-4 mb-4">
+            <h6 class="fw-bold mb-3 text-secondary text-uppercase small">Tournament Overview</h6>
+            <div class="row row-cols-2 g-3">
+                <div class="col-12">
+                    <small class="text-muted small d-block">Description</small>
+                    <span class="fw-bold" id="tourn-view-desc">Annual summer tournament</span>
+                </div>
+                <div class="col">
+                    <small class="text-muted small d-block">Tournament Type</small>
+                    <span class="fw-bold" id="tourn-view-type">T20</span>
+                </div>
+                <div class="col">
+                    <small class="text-muted small d-block">Match Format</small>
+                    <span class="fw-bold" id="tourn-view-format">League</span>
+                </div>
+                <div class="col">
+                    <small class="text-muted small d-block">Start Date</small>
+                    <span class="fw-bold" id="tourn-view-start">12 May 2024</span>
+                </div>
+                <div class="col">
+                    <small class="text-muted small d-block">End Date</small>
+                    <span class="fw-bold" id="tourn-view-end">25 May 2024</span>
+                </div>
+                <div class="col-12 mt-3 pt-3 border-top">
+                    <small class="text-muted small d-block">Points distribution</small>
+                    <span class="text-secondary small fw-medium" id="tourn-view-points">Win: 2 points • Tie: 1 point • Loss: 0 points</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 2: FIXTURES ==================== -->
+    <div class="tourn-inner-pane" id="t-pane-fixtures">
+        <h6 class="fw-bold mb-3 px-1 text-secondary text-uppercase small">League Matches</h6>
+        <div id="tourn-fixtures-list">
+            <!-- Loaded dynamically -->
+        </div>
+    </div>
+
+    <!-- ==================== TAB 3: POINTS TABLE ==================== -->
+    <div class="tourn-inner-pane d-none" id="t-pane-points">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white mb-4">
+            <h6 class="fw-bold mb-3 px-1 text-secondary text-uppercase small text-start">Group A Rankings</h6>
+            
+            <div class="table-responsive">
+                <table class="table align-middle table-hover text-center mb-0" style="font-size: 13px;">
+                    <thead>
+                        <tr class="text-muted" style="border-bottom: 2px solid #f0f0f0;">
+                            <th class="text-start" style="width: 40px;">Rank</th>
+                            <th class="text-start">Team</th>
+                            <th>P</th>
+                            <th>W</th>
+                            <th>L</th>
+                            <th>NR</th>
+                            <th>Pts</th>
+                            <th>NRR</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tourn-points-table-body">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 4: TEAMS ==================== -->
+    <div class="tourn-inner-pane d-none" id="t-pane-teams">
+        <h6 class="fw-bold mb-3 px-1 text-secondary text-uppercase small">Registered Teams</h6>
+        <div id="tourn-teams-list" class="row row-cols-1 g-3 mb-4">
+            <!-- Loaded dynamically -->
+        </div>
+    </div>
+</div>

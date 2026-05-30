@@ -1,0 +1,233 @@
+<div class="animate-fade-in">
+	<!-- Team Tab Buttons -->
+	<div class="row g-2 mb-4 mt-2 px-1">
+		<div class="col-6">
+			<button id="teamOneCard" class="btn btn-cric-outline w-100 py-2.5 rounded-pill text-truncate fw-bold fs-6" onclick="teamFullCard(0)">
+				<span id="teamOneName">Team 1</span>
+			</button>
+		</div>
+		<div class="col-6">
+			<button id="teamTwoCard" class="btn btn-cric-outline w-100 py-2.5 rounded-pill text-truncate fw-bold fs-6" onclick="teamFullCard(1)">
+				<span id="teamTwoName">Team 2</span>
+			</button>
+		</div>
+	</div>
+
+	<!-- Scorecard Section Tabs -->
+	<ul class="nav nav-tabs justify-content-around border-bottom mb-3" style="font-family: var(--font-primary);">
+		<li class="nav-item">
+			<a class="nav-link active text-danger fw-bold border-0 border-bottom border-3 border-danger bg-transparent" href="javascript:void(0)" onclick="switchScorecardTab('scorecard')">Scorecard</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link text-secondary fw-semibold border-0 bg-transparent" href="javascript:void(0)" id="sc-tab-summary" onclick="switchScorecardTab('summary')">Summary</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link text-secondary fw-semibold border-0 bg-transparent" href="javascript:void(0)" id="sc-tab-commentary" onclick="switchScorecardTab('commentary')">Commentary</a>
+		</li>
+	</ul>
+
+	<!-- Scorecard Tab Panel -->
+	<div id="sc-panel-scorecard" class="sc-tab-panel">
+		<!-- Batting Card -->
+		<div class="cric-card p-3 mb-3">
+			<h6 class="fw-bold mb-3 text-secondary text-uppercase small"><i class="fas fa-bat-ball text-danger me-1"></i> Batting stats</h6>
+			<div class="table-responsive">
+				<table class="table table-hover align-middle mb-0" style="font-size: 13px;">
+					<thead>
+						<tr class="text-muted border-bottom" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">
+							<th>Batter</th>
+							<th>Status</th>
+							<th class="text-center">R</th>
+							<th class="text-center">B</th>
+							<th class="text-center">0s</th>
+							<th class="text-center">4s</th>
+							<th class="text-center">6s</th>
+							<th class="text-center">SR</th>
+							<th>Role</th>
+						</tr>
+					</thead>
+					<tbody id="battingCard"></tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- Extras and Innings Summary -->
+		<div class="cric-card p-3 mb-3" style="background-color: var(--cric-gray);">
+			<div class="d-flex justify-content-between align-items-center mb-2">
+				<span class="fw-bold text-secondary text-uppercase small">Innings Details</span>
+				<span class="badge bg-danger rounded-pill fw-bold" id="extraRuns">Extras: 0</span>
+			</div>
+			<div class="h5 fw-bold text-dark mt-2" id="scoreRateOver">Score: 0/0 | Over: 0.0</div>
+		</div>
+
+		<!-- Bowling Card -->
+		<div class="cric-card p-3 mb-4" id="bowlingTable">
+			<h6 class="fw-bold mb-3 text-secondary text-uppercase small"><i class="fas fa-baseball text-success me-1"></i> Bowling stats</h6>
+			<div class="table-responsive">
+				<table class="table table-hover align-middle mb-0" style="font-size: 13px;">
+					<thead>
+						<tr class="text-muted border-bottom" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">
+							<th>Bowler</th>
+							<th class="text-center">O</th>
+							<th class="text-center">R</th>
+							<th class="text-center">M</th>
+							<th class="text-center">W</th>
+							<th class="text-center">Eco</th>
+							<th class="text-center">0s</th>
+							<th class="text-center">4s</th>
+							<th class="text-center">6s</th>
+							<th class="text-center">Wd</th>
+							<th class="text-center">Nb</th>
+						</tr>
+					</thead>
+					<tbody id="bowlingCard"></tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+
+	<!-- Summary Tab Panel -->
+	<div id="sc-panel-summary" class="sc-tab-panel d-none">
+		<div class="cric-card p-4">
+			<h5 class="fw-bold mb-3"><i class="fas fa-circle-info text-primary me-2"></i> Match Information</h5>
+			<table class="table table-borderless small mb-0">
+				<tbody>
+					<tr class="border-bottom border-light"><td class="text-secondary fw-semibold">Toss Winner</td><td id="info-toss-won">-</td></tr>
+					<tr class="border-bottom border-light"><td class="text-secondary fw-semibold">Elected To</td><td id="info-elected">-</td></tr>
+					<tr class="border-bottom border-light"><td class="text-secondary fw-semibold">Match Venue</td><td id="info-venue">-</td></tr>
+					<tr class="border-bottom border-light"><td class="text-secondary fw-semibold">Total Overs</td><td id="info-overs">-</td></tr>
+					<tr class="border-bottom border-light"><td class="text-secondary fw-semibold">Players Count</td><td id="info-players">-</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<!-- Commentary Tab Panel -->
+	<div id="sc-panel-commentary" class="sc-tab-panel d-none">
+		<div class="cric-card p-3">
+			<h5 class="fw-bold mb-3"><i class="fas fa-list-check text-success me-2"></i> Ball-by-Ball Timeline</h5>
+			<div id="timeline-scroll-strip" class="d-flex flex-row overflow-x-auto gap-2 py-2 mb-3">
+				<!-- Ball history strip dynamically added -->
+			</div>
+			
+			<h6 class="fw-bold text-secondary text-uppercase small mb-3">Commentary Text</h6>
+			<div class="list-group list-group-flush" id="commentary-list">
+				<div class="list-group-item py-3 px-1">
+					<div class="d-flex justify-content-between align-items-center mb-1">
+						<span class="badge bg-success rounded-pill">Info</span>
+						<small class="text-muted">Innings start</small>
+					</div>
+					<p class="mb-0 text-dark small">Welcome to the live commentary. Innings running.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Action Share buttons -->
+	<div class="row g-2 mb-4 mt-2">
+		<div class="col-4">
+			<button class="btn btn-cric-outline w-100 py-2 small" onclick="handleShare('Scorecard')"><i class="fas fa-share-nodes me-1"></i> Share</button>
+		</div>
+		<div class="col-4">
+			<button class="btn btn-cric-outline w-100 py-2 small" onclick="handleShare('PDF')"><i class="fas fa-file-pdf me-1"></i> PDF</button>
+		</div>
+		<div class="col-4">
+			<button class="btn btn-cric-outline w-100 py-2 small" onclick="handleShare('Link')"><i class="fas fa-link me-1"></i> Copy Link</button>
+		</div>
+	</div>
+</div>
+
+<script>
+	function switchScorecardTab(tabName) {
+		// Hide all panels
+		document.querySelectorAll(".sc-tab-panel").forEach(el => el.classList.add("d-none"));
+		
+		// Unhide target panel
+		document.querySelector("#sc-panel-" + tabName).classList.remove("d-none");
+		
+		// Update tab active states
+		document.querySelectorAll(".nav-tabs .nav-link").forEach(tab => {
+			tab.classList.remove("active", "text-danger", "border-bottom", "border-3", "border-danger");
+			tab.classList.add("text-secondary", "fw-semibold");
+		});
+		
+		event.currentTarget.classList.add("active", "text-danger", "border-bottom", "border-3", "border-danger");
+		event.currentTarget.classList.remove("text-secondary", "fw-semibold");
+		
+		// If switching to Summary, populate it
+		if (tabName === 'summary') {
+			let match = JSON.parse(localStorage.getItem("match"));
+			if (match) {
+				document.querySelector("#info-toss-won").innerText = match.tossWonBy || "-";
+				document.querySelector("#info-elected").innerText = match.tossDecision || "-";
+				document.querySelector("#info-venue").innerText = match.venue || "-";
+				document.querySelector("#info-overs").innerText = match.noOfOvers || "-";
+				document.querySelector("#info-players").innerText = match.noOfPlayers || "-";
+			}
+		} else if (tabName === 'commentary') {
+			let match = JSON.parse(localStorage.getItem("match"));
+			if (match) {
+				let track = match.batting == match.teams[0] ? 0 : 1;
+				let overList = match.teamScoreboard[track].curOver;
+				
+				let stripHtml = "";
+				overList.forEach((b, i) => {
+					let badgeClass = "normal";
+					if (b.includes("W")) badgeClass = "wicket";
+					else if (b.includes("4") || b.includes("6")) badgeClass = "boundary";
+					else if (b.includes("wd") || b.includes("nb")) badgeClass = "extra";
+					
+					stripHtml += `<div class="timeline-ball ${badgeClass}">${b}</div>`;
+				});
+				if (stripHtml === "") stripHtml = '<span class="text-muted small">No balls bowled in this over yet.</span>';
+				document.querySelector("#timeline-scroll-strip").innerHTML = stripHtml;
+				
+				// Generate commentary list
+				let commHtml = "";
+				overList.forEach((b, i) => {
+					let overNo = `${parseInt(match.teamScoreboard[track].ballsPlayed / 6)}.${i + 1}`;
+					let desc = "";
+					let badge = "";
+					if (b.includes("W")) {
+						badge = '<span class="badge bg-danger rounded-pill">Wicket</span>';
+						desc = `OUT! Wicket falls on ${b}.`;
+					} else if (b.includes("4")) {
+						badge = '<span class="badge bg-success rounded-pill">FOUR</span>';
+						desc = `FOUR! Excellent boundary hit through covers.`;
+					} else if (b.includes("6")) {
+						badge = '<span class="badge bg-purple rounded-pill text-white">SIX</span>';
+						desc = `SIX! Mammoth hit over the boundary rope!`;
+					} else if (b.includes("wd")) {
+						badge = '<span class="badge bg-warning text-dark rounded-pill">Wide</span>';
+						desc = `Wide ball! Bowled wide down the leg side.`;
+					} else if (b.includes("nb")) {
+						badge = '<span class="badge bg-warning text-dark rounded-pill">No Ball</span>';
+						desc = `No Ball! Foot fault or height violation. Free hit activated.`;
+					} else {
+						badge = `<span class="badge bg-secondary rounded-pill">${b} Runs</span>`;
+						desc = `${b} runs taken. Good rotation of strike.`;
+					}
+					commHtml = `
+						<div class="list-group-item py-3 px-1 border-bottom border-light">
+							<div class="d-flex justify-content-between align-items-center mb-1">
+								${badge}
+								<small class="text-muted">Over ${overNo}</small>
+							</div>
+							<p class="mb-0 text-dark small">${desc}</p>
+						</div>` + commHtml;
+				});
+				if (commHtml === "") commHtml = '<div class="text-center py-3 text-muted small">Innings starting. No commentary events.</div>';
+				document.querySelector("#commentary-list").innerHTML = commHtml;
+			}
+		}
+	}
+
+	function handleShare(type) {
+		if (type === 'Link') {
+			navigator.clipboard.writeText(window.location.href);
+			alert("Scorecard URL link copied to clipboard!");
+		} else {
+			alert(type + " sharing action mocked successfully!");
+		}
+	}
+</script>

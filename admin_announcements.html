@@ -1,0 +1,56 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "Platform Announcements";
+</script>
+
+<div class="row">
+    <!-- Post Announcement -->
+    <div class="col-md-4">
+        <div class="admin-card">
+            <h5 class="admin-card-title mb-4">Post Global Notice</h5>
+            
+            <div class="admin-settings-row">
+                <div class="admin-form-group">
+                    <label>Announcement Title</label>
+                    <input type="text" id="new-ann-title" class="admin-form-control" placeholder="e.g. Tournament starting next week!">
+                </div>
+                <div class="admin-form-group mt-2">
+                    <label>Notice Content</label>
+                    <textarea id="new-ann-content" class="admin-form-control" rows="4" placeholder="Enter broadcast text body..."></textarea>
+                </div>
+                <div class="admin-form-group mt-2">
+                    <label>Target Audience Role</label>
+                    <select id="new-ann-role" class="form-select form-select-sm border rounded-3 p-2" style="font-size: 13px;">
+                        <option value="all">All Registered Users</option>
+                        <option value="scorer">Scorers Only</option>
+                        <option value="organizer">Tournament Organizers Only</option>
+                        <option value="player">Players Only</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-admin-action-primary w-100 py-2 mt-3" onclick="createAnnSubmit()">Publish Notice</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notices List -->
+    <div class="col-md-8">
+        <div class="admin-card">
+            <h5 class="admin-card-title mb-4">Active Public Notices</h5>
+            
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Notice Title</th>
+                            <th>Text Content</th>
+                            <th>Audience Role</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ann-table-tbody">
+                        <!-- Dynamically Loaded via AJAX -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

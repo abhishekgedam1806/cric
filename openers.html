@@ -1,0 +1,43 @@
+<div class="animate-fade-in">
+	<div class="text-center my-4">
+		<div class="rounded-circle bg-success bg-opacity-10 text-success p-3 d-inline-flex mb-2" style="width: 60px; height: 60px; align-items: center; justify-content: center;">
+			<i class="fas fa-play fa-2x"></i>
+		</div>
+		<h3 class="fw-bold mb-1">Select Openers</h3>
+		<p class="text-muted small">Choose your opening batsmen and bowler to start match</p>
+	</div>
+
+	<div class="cric-card p-4">
+		<!-- On Strike Batsman -->
+		<div class="mb-3">
+			<label class="form-label fw-semibold text-secondary">Striker Batsman (On-Strike)</label>
+			<div class="input-group">
+				<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-circle-play text-success"></i></span>
+				<select class="form-select border-start-0 ps-1" id="onStrike"></select>
+			</div>
+		</div>
+
+		<!-- Non Strike Batsman -->
+		<div class="mb-3">
+			<label class="form-label fw-semibold text-secondary">Non-Striker Batsman</label>
+			<div class="input-group">
+				<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-hand-holding-hand text-muted"></i></span>
+				<select class="form-select border-start-0 ps-1" id="nonStrike"></select>
+			</div>
+		</div>
+
+		<!-- Opening Bowler -->
+		<div class="mb-4">
+			<label class="form-label fw-semibold text-secondary">Opening Bowler</label>
+			<div class="input-group">
+				<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-baseball text-danger"></i></span>
+				<select class="form-select border-start-0 ps-1" id="onStrikeBowler"></select>
+			</div>
+		</div>
+
+		<!-- Start Match Button -->
+		<div class="d-grid">
+			<button class="btn-cric-green py-2.5 shadow-sm fs-6" onclick="openersSetup()"><i class="fas fa-gamepad me-1"></i> Start Match</button>
+		</div>
+	</div>
+</div>

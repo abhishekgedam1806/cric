@@ -1,0 +1,197 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "Abuse Reports & Moderation";
+</script>
+
+<!-- KPI Stats Dashboard Row -->
+<div class="kpi-row">
+    <div class="kpi-card">
+        <div class="kpi-icon total-matches" style="background-color: var(--admin-blue-soft); color: var(--admin-blue);">
+            <i class="fas fa-list-ul"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Total Reports</span>
+            <span class="kpi-value" id="reports-kpi-total">0</span>
+            <span class="kpi-trend" style="color: var(--admin-text-muted); font-size: 10px;">Lifetime logged</span>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon reports" style="background-color: var(--admin-orange-soft); color: var(--admin-orange);">
+            <i class="fas fa-triangle-exclamation"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Pending Actions</span>
+            <span class="kpi-value text-danger animate-pulse" id="reports-kpi-pending">0</span>
+            <span class="kpi-trend down"><i class="fas fa-circle-exclamation"></i> Requires Review</span>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon teams" style="background-color: var(--admin-green-soft); color: var(--admin-green);">
+            <i class="fas fa-circle-check"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Resolved</span>
+            <span class="kpi-value text-success" id="reports-kpi-resolved">0</span>
+            <span class="kpi-trend up"><i class="fas fa-check-double"></i> Completed</span>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon matches" style="background-color: var(--admin-primary-soft); color: var(--admin-primary);">
+            <i class="fas fa-users-rectangle"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Abuse (Teams)</span>
+            <span class="kpi-value" id="reports-kpi-abuse">0</span>
+            <span class="kpi-trend" style="color: var(--admin-text-muted); font-size: 10px;">Inappropriate content</span>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon users" style="background-color: var(--admin-purple-soft); color: var(--admin-purple);">
+            <i class="fas fa-users-gear"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Fake Stats</span>
+            <span class="kpi-value" id="reports-kpi-fake">0</span>
+            <span class="kpi-trend" style="color: var(--admin-text-muted); font-size: 10px;">Player stats disputes</span>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon" style="background-color: var(--admin-blue-soft); color: var(--admin-blue);">
+            <i class="fas fa-cricket-bat-ball"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Score Errors</span>
+            <span class="kpi-value" id="reports-kpi-score">0</span>
+            <span class="kpi-trend" style="color: var(--admin-text-muted); font-size: 10px;">Match scoring appeals</span>
+        </div>
+    </div>
+</div>
+
+<!-- Main Table Card -->
+<div class="admin-card">
+    <div class="admin-card-header flex-wrap gap-3 pb-3 mb-4 border-bottom">
+        <h5 class="admin-card-title mb-0"><i class="fas fa-shield-halved text-danger me-2"></i>Moderation & Abuse Queue</h5>
+        
+        <!-- Tab Navigation & Filters -->
+        <div class="d-flex align-items-center flex-wrap gap-3 w-100 w-md-auto mt-2 mt-md-0">
+            <!-- Nav Pills -->
+            <ul class="nav nav-pills admin-nav-pills gap-1" id="reports-tabs" style="background: #F3F4F6; padding: 4px; border-radius: 30px;">
+                <li class="nav-item">
+                    <button class="nav-link active rounded-pill px-3 py-1.5 fw-bold" onclick="filterReportsTab('all', this)" style="font-size: 12px; transition: all 0.2s;">All</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link rounded-pill px-3 py-1.5 fw-bold" onclick="filterReportsTab('pending', this)" style="font-size: 12px; transition: all 0.2s;">Pending</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link rounded-pill px-3 py-1.5 fw-bold" onclick="filterReportsTab('resolved', this)" style="font-size: 12px; transition: all 0.2s;">Resolved</button>
+                </li>
+            </ul>
+
+            <!-- Filter Type -->
+            <div style="min-width: 150px;">
+                <select id="reports-type-filter" class="form-select form-select-sm rounded-pill" onchange="filterReportsData()" style="font-size: 12px; padding: 6px 12px;">
+                    <option value="all">All Report Types</option>
+                    <option value="abuse">Abuse (Teams)</option>
+                    <option value="fake">Fake Stats (Users)</option>
+                    <option value="score_error">Score Errors (Matches)</option>
+                </select>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="admin-search-wrapper my-0" style="width: 220px;">
+                <i class="fas fa-magnifying-glass"></i>
+                <input type="text" id="reports-search-input" placeholder="Search target, reporter..." onkeyup="filterReportsData()" style="padding: 6px 12px 6px 36px; font-size: 12px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table View -->
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 70px;">ID</th>
+                    <th>Reported Target</th>
+                    <th>Report Type</th>
+                    <th style="max-width: 320px;">Complaint Description</th>
+                    <th>Reported By</th>
+                    <th>Filed Date</th>
+                    <th>Status</th>
+                    <th style="text-align: right; width: 220px;">Review Actions</th>
+                </tr>
+            </thead>
+            <tbody id="reports-table-tbody">
+                <!-- Dynamically Loaded via AJAX -->
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">
+                        <i class="fas fa-spinner fa-spin me-2"></i>Loading complaints queue...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Unified Moderation Modal -->
+<div class="modal fade" id="moderateReportModal" tabindex="-1" aria-labelledby="moderateReportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: var(--admin-radius-lg); box-shadow: var(--admin-shadow-lg); border: none;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold" id="moderateReportModalLabel">
+                    <i class="fas fa-user-shield text-danger me-2"></i>Moderate Entity
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body px-4 pt-3">
+                <!-- Target Entity Quick Preview -->
+                <div id="mod-target-preview" class="d-flex align-items-center gap-3 p-3 rounded-3 mb-4 bg-light">
+                    <!-- Dynamic Preview Info -->
+                </div>
+
+                <!-- Moderation Form -->
+                <form id="moderation-entity-form" onsubmit="event.preventDefault(); submitReportModeration();">
+                    <input type="hidden" id="mod-report-id">
+                    <input type="hidden" id="mod-target-id">
+                    <input type="hidden" id="mod-target-type">
+
+                    <!-- Dynamic Form Inputs Placeholder -->
+                    <div id="moderation-form-fields">
+                        <!-- Adaptation based on type: User, Team, Match -->
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-between align-items-center gap-2 mt-4 pt-3 border-top">
+                        <button type="button" class="btn btn-outline-success rounded-pill px-3 py-2 fw-bold" id="btn-mod-quick-resolve" onclick="quickResolveCurrentReport()" style="font-size: 13px;">
+                            <i class="fas fa-check-double me-1"></i> Resolve Complaint
+                        </button>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-light rounded-pill px-3 py-2 fw-bold" data-bs-dismiss="modal" style="font-size: 13px;">Cancel</button>
+                            <button type="submit" class="btn btn-danger rounded-pill px-4 py-2 fw-bold" style="font-size: 13px;">Apply Updates</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling overrides for reports tab link state inside modal or SPA */
+    .admin-nav-pills .nav-link {
+        color: var(--admin-text-muted);
+        background: transparent;
+        border: none;
+    }
+    .admin-nav-pills .nav-link.active {
+        color: var(--admin-text-dark) !important;
+        background-color: var(--admin-white) !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .animate-pulse {
+        animation: pulseText 2s infinite;
+    }
+    @keyframes pulseText {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+</style>

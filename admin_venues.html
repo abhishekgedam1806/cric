@@ -1,0 +1,88 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "Venue Management";
+</script>
+
+<div class="row">
+    <!-- Add Venue Card -->
+    <div class="col-md-4">
+        <div class="admin-card">
+            <h5 class="admin-card-title mb-4">Register Cricket Ground</h5>
+            
+            <div class="admin-settings-row">
+                <div class="admin-form-group">
+                    <label>Stadium Name</label>
+                    <input type="text" id="new-venue-name" class="admin-form-control" placeholder="e.g. Lords Cricket Ground">
+                </div>
+                <div class="admin-form-group mt-2">
+                    <label>Location Area</label>
+                    <input type="text" id="new-venue-loc" class="admin-form-control" placeholder="e.g. London, England">
+                </div>
+                <button type="button" class="btn-admin-action-primary w-100 py-2 mt-3" onclick="createVenueSubmit()">Register Venue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Venues List -->
+    <div class="col-md-8">
+        <div class="admin-card">
+            <h5 class="admin-card-title mb-4">Approved Match Venues</h5>
+            
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">ID</th>
+                            <th>Ground Venue Name</th>
+                            <th>Location Address</th>
+                            <th>Ground Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="venues-table-tbody">
+                        <!-- Dynamically Loaded via AJAX -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Venue Modal -->
+<div class="modal fade" id="editVenueModal" tabindex="-1" aria-labelledby="editVenueModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content" style="border-radius: var(--admin-radius-lg);">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="editVenueModalLabel"><i class="fas fa-edit text-danger me-2"></i>Edit Venue Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-venue-form" onsubmit="event.preventDefault(); submitEditVenue();">
+                    <input type="hidden" id="edit-venue-id">
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold mb-1">Stadium Name</label>
+                        <input type="text" id="edit-venue-name-input" class="form-control rounded-3" style="font-size: 14px;" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold mb-1">Location Area / Address</label>
+                        <input type="text" id="edit-venue-location-input" class="form-control rounded-3" style="font-size: 14px;" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold mb-1">Ground Status</label>
+                        <select id="edit-venue-status-input" class="form-select rounded-3" style="font-size: 14px;">
+                            <option value="active">Active</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger rounded-pill px-4">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

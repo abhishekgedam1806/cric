@@ -1,0 +1,76 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "Roles & Permissions Matrix";
+</script>
+
+<div class="admin-card">
+    <h5 class="admin-card-title mb-4">Platform Administrative Roles Authorization Matrix</h5>
+    
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Capability Permission Module</th>
+                    <th>Super Admin</th>
+                    <th>Admin</th>
+                    <th>Organizer</th>
+                    <th>Scorer</th>
+                    <th>Player</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-bold">Platform Settings & Rules Override</td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">Ban or Delete User Accounts</td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">Force Match Score Corrections</td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">Create Tournaments & Fixtures</td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">Edit Active Scorecards (Live)</td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-xmark text-secondary fs-5"></i></td>
+                </tr>
+                <tr>
+                    <td class="fw-bold">View Scorecards & Standings</td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                    <td><i class="fas fa-circle-check text-success fs-5"></i></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4 text-start">
+        <button class="btn-admin-action-primary px-4 py-2" onclick="alert('Access roles updated in local system configuration matrix.')">Save Permissions Matrix</button>
+    </div>
+</div>

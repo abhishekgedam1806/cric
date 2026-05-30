@@ -1,0 +1,765 @@
+<style>
+    /* Premium Social Player Profile CSS */
+    .profile-card-header {
+        background-image: url('https://images.unsplash.com/photo-1540747737956-37872404f802?auto=format&fit=crop&w=600&q=80');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        height: 180px;
+        border-radius: 0 0 24px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 16px;
+    }
+    
+    .profile-header-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(180deg, rgba(17, 94, 89, 0.45) 0%, rgba(15, 118, 110, 0.85) 100%);
+        border-radius: 0 0 24px 24px;
+    }
+    
+    .profile-avatar-img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 4px solid #ffffff;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        object-fit: cover;
+    }
+
+    .badge-verified-glow {
+        background-color: #2563EB;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        box-shadow: 0 2px 8px rgba(37,99,235,0.4);
+    }
+    
+    .profile-name-title {
+        font-family: var(--font-primary);
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--admin-text-dark);
+    }
+    
+    .role-badge-pill {
+        font-weight: 600;
+        font-size: 12px;
+        color: #4b5563;
+        display: inline-block;
+    }
+
+    .location-text {
+        font-size: 11px;
+        color: #9ca3af;
+        font-weight: 500;
+        margin-top: 4px;
+    }
+
+    .custom-badge {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 6px;
+        text-transform: uppercase;
+    }
+    
+    .custom-badge.mvp { background-color: #FEF3C7; color: #D97706; }
+    .custom-badge.batsman { background-color: #DCFCE7; color: #16A34A; }
+    .custom-badge.captain { background-color: #E0F2FE; color: #0369A1; }
+    .custom-badge.verified { background-color: #DBEAFE; color: #1D4ED8; }
+
+    /* Tab Panes */
+    .profile-pane {
+        display: none;
+    }
+
+    .profile-pane.active {
+        display: block;
+    }
+
+    /* Badges section grid */
+    .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        text-align: center;
+    }
+
+    .badge-card {
+        background-color: #ffffff;
+        border: 1px solid var(--admin-border);
+        border-radius: var(--admin-radius);
+        padding: 16px 8px;
+        box-shadow: var(--admin-shadow-sm);
+        filter: grayscale(1);
+        opacity: 0.5;
+        transition: all 0.3s;
+    }
+
+    .badge-card.unlocked {
+        filter: grayscale(0);
+        opacity: 1;
+        border-color: #FCD34D;
+        background: linear-gradient(145deg, #ffffff, #FFFDF5);
+        box-shadow: 0 4px 15px rgba(251,191,36,0.15);
+    }
+
+    .badge-card.unlocked i {
+        color: #F59E0B;
+        text-shadow: 0 2px 10px rgba(245,158,11,0.3);
+    }
+
+    .badge-card i {
+        font-size: 2.2rem;
+        margin-bottom: 8px;
+        color: #9CA3AF;
+    }
+
+    .badge-card h6 {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 2px;
+        color: var(--admin-text-dark);
+    }
+
+    .badge-card p {
+        font-size: 9px;
+        color: var(--admin-text-muted);
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    /* Leaderboard items */
+    .leader-row {
+        background-color: #ffffff;
+        border: 1px solid var(--admin-border);
+        border-radius: var(--admin-radius);
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        box-shadow: var(--admin-shadow-sm);
+    }
+
+    .leader-rank {
+        font-weight: 800;
+        font-size: 16px;
+        width: 30px;
+        color: var(--admin-text-muted);
+    }
+
+    .leader-rank.gold { color: #F59E0B; font-size: 18px; }
+    .leader-rank.silver { color: #9CA3AF; font-size: 18px; }
+    .leader-rank.bronze { color: #B45309; font-size: 18px; }
+
+    .leader-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 12px;
+    }
+
+    .leader-val {
+        font-family: var(--font-primary);
+        font-weight: 800;
+        font-size: 16px;
+        color: var(--admin-text-dark);
+    }
+
+    /* Avatar edit overlay */
+    .profile-avatar-wrapper {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+    }
+</style>
+
+<!-- ==================== PANE 1: DASHBOARD (MOCKUP REDESIGN) ==================== -->
+<div class="profile-pane active animate-fade-in" id="pane-dashboard" style="background-color: #f9fafb; margin: -16px -12px 0 -12px; border-radius: 0 0 20px 20px;">
+    <!-- Green Stadium Header -->
+    <div class="profile-card-header">
+        <div class="profile-header-overlay"></div>
+        
+        <!-- Header Controls -->
+        <div class="d-flex justify-content-between align-items-center w-100 px-2 pt-1" style="position: relative; z-index: 5;">
+            <a href="javascript:void(0)" onclick="loadHome()" class="text-white fs-5" title="Back to Home"><i class="fa-solid fa-arrow-left"></i></a>
+            <h5 class="fw-bold text-white mb-0" style="font-size: 15px; letter-spacing: 0.5px;">Player Profile</h5>
+            <a href="javascript:void(0)" id="profile-header-settings-btn" onclick="switchPlayerTab('settings')" class="text-white fs-5" title="Profile Settings"><i class="fa-solid fa-gear"></i></a>
+        </div>
+
+        <!-- Centered Avatar Wrapper overlapping bottom -->
+        <div class="profile-avatar-positioner" style="position: absolute; bottom: -50px; left: 50%; transform: translateX(-50%); z-index: 10;">
+            <div class="profile-avatar-wrapper" onclick="triggerAvatarUpload()" title="Click to change profile photo">
+                <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=120&h=120&q=80" id="dash-profile-img" class="profile-avatar-img" alt="Avatar">
+                <div class="avatar-edit-overlay" id="profile-avatar-edit-overlay" style="position: absolute; bottom: 0; right: 0; width: 30px; height: 30px; background-color: #ffffff; border-radius: 50%; border: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer;">
+                    <i class="fas fa-pencil" style="font-size: 11px; color: #374151;"></i>
+                </div>
+                <span class="position-absolute bottom-0 end-0 badge rounded-circle p-1.5 badge-verified-glow d-none" id="dash-verified-check" style="pointer-events:none;"><i class="fas fa-check" style="font-size: 10px;"></i></span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden file input for avatar upload -->
+    <input type="file" id="avatar-upload-input" accept="image/*" class="d-none" onchange="handleAvatarUpload(this)">
+
+    <!-- Player Details text block below avatar -->
+    <div class="text-center" style="margin-top: 56px; padding: 0 16px;">
+        <h4 class="profile-name-title mb-1" id="dash-player-name">Rahul Sharma</h4>
+        <span class="role-badge-pill" id="dash-cricket-role">Right Hand Batsman</span>
+        
+        <!-- Team Badge (Mockup Card Style) -->
+        <div class="profile-team-badge-container d-flex justify-content-center mt-2">
+            <div class="profile-team-badge" id="profile-team-badge">
+                <i class="fas fa-shield-halved text-danger me-1.5"></i>
+                <span id="profile-team-name">Skywalkers</span>
+            </div>
+        </div>
+        
+        <!-- Location and Muted Badge Pillars -->
+        <p class="location-text mb-0 mt-2"><i class="fas fa-location-dot me-1"></i><span id="dash-location">Nagpur, Maharashtra</span></p>
+        <div class="badge-group justify-content-center mt-2 d-none" id="dash-badge-pills"></div>
+    </div>
+
+    <!-- Quick Stats Card (Matches, Runs, Wickets) -->
+    <div class="profile-stats-card">
+        <div class="profile-stat-col">
+            <span class="profile-stat-val" id="dash-stat-matches">0</span>
+            <span class="profile-stat-label">Matches</span>
+        </div>
+        <div class="profile-stat-divider"></div>
+        <div class="profile-stat-col">
+            <span class="profile-stat-val" id="dash-stat-runs">0</span>
+            <span class="profile-stat-label">Runs</span>
+        </div>
+        <div class="profile-stat-divider"></div>
+        <div class="profile-stat-col">
+            <span class="profile-stat-val" id="dash-stat-wickets">0</span>
+            <span class="profile-stat-label">Wickets</span>
+        </div>
+    </div>
+
+    <!-- Red Underline Tab Navigation Bar -->
+    <div class="profile-tabs-bar">
+        <button class="profile-tab-btn active" id="p-tab-overview" onclick="switchProfileSection('overview')">Overview</button>
+        <button class="profile-tab-btn" id="p-tab-batting" onclick="switchProfileSection('batting')">Batting</button>
+        <button class="profile-tab-btn" id="p-tab-bowling" onclick="switchProfileSection('bowling')">Bowling</button>
+        <button class="profile-tab-btn" id="p-tab-fielding" onclick="switchProfileSection('fielding')">Fielding</button>
+    </div>
+
+    <!-- Sub Panes Content Area -->
+    <div class="profile-sub-panes px-3 pb-3">
+        
+        <!-- Sub Pane 1: Overview (Main Stats & Bio Grid) -->
+        <div class="profile-sub-pane active" id="p-pane-overview">
+            
+            <!-- Career Stats 12-cell card -->
+            <div class="cric-card p-3 mb-3 text-start">
+                <h5 class="fw-bold mb-3 text-dark" style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Career Stats</h5>
+                <div class="career-stats-grid">
+                    <div class="career-stat-box">
+                        <small>Matches</small>
+                        <span id="overview-matches">0</span>
+                    </div>
+                    <div class="career-stat-box">
+                        <small>Innings</small>
+                        <span id="overview-innings">0</span>
+                    </div>
+                    <div class="career-stat-box">
+                        <small>Not Outs</small>
+                        <span id="overview-notouts">0</span>
+                    </div>
+                    
+                    <div class="career-stat-box">
+                        <small>Runs</small>
+                        <span id="overview-runs">0</span>
+                    </div>
+                    <div class="career-stat-box">
+                        <small>Highest Score</small>
+                        <span id="overview-highest">0</span>
+                    </div>
+                    <div class="career-stat-box">
+                        <small>Average</small>
+                        <span id="overview-average">0.00</span>
+                    </div>
+                    
+                    <div class="career-stat-box">
+                        <small>Strike Rate</small>
+                        <span id="overview-sr">0.00</span>
+                    </div>
+                    <div class="career-stat-box">
+                        <small>100s</small>
+                        <span id="overview-hundreds">0</span>
+                    </div>
+                    <div class="career-stat-box">
+                        <small>50s</small>
+                        <span id="overview-fifties">0</span>
+                    </div>
+                    
+                    <div class="career-stat-box">
+                        <small>Fours</small>
+                        <span id="overview-fours">0</span>
+                    </div>
+                    <div class="career-stat-box">
+                        <small>Sixes</small>
+                        <span id="overview-sixes">0</span>
+                    </div>
+                    <div class="career-stat-box">
+                        <small>Ducks</small>
+                        <span id="overview-ducks">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Performance Card -->
+            <div class="cric-card p-3 mb-3 text-start">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0 text-dark" style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Recent Performance</h5>
+                    <a href="javascript:void(0)" onclick="loadHistory()" class="text-decoration-none text-danger fw-bold small" style="font-size: 11px;">View All</a>
+                </div>
+                <div class="recent-perf-list" id="profile-recent-perf-list">
+                    <div class="text-center py-3 text-muted small"><i class="fas fa-spinner fa-spin me-2"></i>Loading matches...</div>
+                </div>
+            </div>
+
+            <!-- Batting/Bowling Playing Styles Card -->
+            <div class="cric-card p-3 mb-3">
+                <div class="row text-start">
+                    <div class="col-6 border-end border-light">
+                        <small class="text-muted small d-block fw-bold mb-1" style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px;">Batting Style</small>
+                        <span class="fw-extrabold text-dark" id="overview-batting-style" style="font-size: 13px;">Right Hand Batsman</span>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted small d-block fw-bold mb-1" style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px;">Bowling Style</small>
+                        <span class="fw-extrabold text-dark" id="overview-bowling-style" style="font-size: 13px;">Right Arm Medium</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal About Bio Card -->
+            <div class="cric-card p-3 mb-3 text-start">
+                <h5 class="fw-bold mb-2 text-dark" style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">About</h5>
+                <p class="text-secondary small fw-semibold mb-0" id="overview-about-text" style="line-height: 1.4;">Passionate about cricket. Love to play aggressive cricket and contribute to my team.</p>
+            </div>
+            
+            <!-- Edit Action Button (toggles Settings pane) -->
+            <button class="btn btn-danger w-100 py-2.5 rounded-3 fw-bold mt-2" id="profile-full-view-edit-btn" onclick="switchPlayerTab('settings')" style="font-size: 14px; background-color: #ef4444; border: none; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);"><i class="fas fa-user-pen me-1.5"></i>Edit Full Profile</button>
+        </div>
+
+        <!-- Sub Pane 2: Batting Details -->
+        <div class="profile-sub-pane" id="p-pane-batting">
+            <div class="cric-card p-3 text-start animate-fade-in">
+                <h5 class="fw-bold mb-3 text-dark" style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Detailed Batting Records</h5>
+                <div class="row g-3 text-center">
+                    <div class="col-4 border-bottom border-end pb-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Matches</small>
+                        <span class="fw-extrabold text-dark" id="stats-bat-matches" style="font-size: 15px;">0</span>
+                    </div>
+                    <div class="col-4 border-bottom border-end pb-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Innings</small>
+                        <span class="fw-extrabold text-dark" id="stats-bat-innings" style="font-size: 15px;">0</span>
+                    </div>
+                    <div class="col-4 border-bottom pb-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Runs</small>
+                        <span class="fw-extrabold text-dark" id="stats-bat-runs" style="font-size: 15px;">0</span>
+                    </div>
+                    <div class="col-4 border-bottom border-end pb-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Average</small>
+                        <span class="fw-extrabold text-dark" id="stats-bat-avg" style="font-size: 15px;">0.00</span>
+                    </div>
+                    <div class="col-4 border-bottom border-end pb-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Strike Rate</small>
+                        <span class="fw-extrabold text-dark" id="stats-bat-sr" style="font-size: 15px;">0.00</span>
+                    </div>
+                    <div class="col-4 border-bottom pb-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Highest</small>
+                        <span class="fw-extrabold text-dark" id="stats-bat-highest" style="font-size: 15px;">0</span>
+                    </div>
+                    <div class="col-4 border-end pt-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">100s / 50s</small>
+                        <span class="fw-extrabold text-dark" id="stats-bat-milestones" style="font-size: 14px;">0 / 0</span>
+                    </div>
+                    <div class="col-4 border-end pt-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">4s / 6s</small>
+                        <span class="fw-extrabold text-dark" id="stats-bat-boundaries" style="font-size: 14px;">0 / 0</span>
+                    </div>
+                    <div class="col-4 pt-2">
+                        <small class="text-muted d-block" style="font-size: 10px;">Not Outs</small>
+                        <span class="fw-extrabold text-dark" id="stats-bat-notouts" style="font-size: 15px;">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sub Pane 3: Bowling Details -->
+        <div class="profile-sub-pane" id="p-pane-bowling">
+            <div class="cric-card p-3 text-start animate-fade-in">
+                <h5 class="fw-bold mb-3 text-dark" style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Detailed Bowling Records</h5>
+                <div class="row g-3 text-center">
+                    <div class="col-4 border-bottom border-end pb-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Wickets</small>
+                        <span class="fw-extrabold text-dark" id="stats-bowl-wickets" style="font-size: 15px;">0</span>
+                    </div>
+                    <div class="col-4 border-bottom border-end pb-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Overs</small>
+                        <span class="fw-extrabold text-dark" id="stats-bowl-overs" style="font-size: 15px;">0.0</span>
+                    </div>
+                    <div class="col-4 border-bottom pb-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Runs Con.</small>
+                        <span class="fw-extrabold text-dark" id="stats-bowl-runs" style="font-size: 15px;">0</span>
+                    </div>
+                    <div class="col-4 border-end pt-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Economy</small>
+                        <span class="fw-extrabold text-dark" id="stats-bowl-econ" style="font-size: 15px;">0.00</span>
+                    </div>
+                    <div class="col-4 border-end pt-2 border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Average</small>
+                        <span class="fw-extrabold text-dark" id="stats-bowl-avg" style="font-size: 15px;">0.00</span>
+                    </div>
+                    <div class="col-4 pt-2">
+                        <small class="text-muted d-block" style="font-size: 10px;">Best Spell</small>
+                        <span class="fw-extrabold text-dark" id="stats-bowl-best" style="font-size: 14px;">0/0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sub Pane 4: Fielding Details -->
+        <div class="profile-sub-pane" id="p-pane-fielding">
+            <div class="cric-card p-3 text-start animate-fade-in">
+                <h5 class="fw-bold mb-3 text-dark" style="font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px;">Detailed Fielding Records</h5>
+                <div class="row g-3 text-center">
+                    <div class="col-4 border-end border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Catches</small>
+                        <span class="fw-extrabold text-dark" id="stats-field-catches" style="font-size: 15px;">0</span>
+                    </div>
+                    <div class="col-4 border-end border-light">
+                        <small class="text-muted d-block" style="font-size: 10px;">Run Outs</small>
+                        <span class="fw-extrabold text-dark" id="stats-field-runouts" style="font-size: 15px;">0</span>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-muted d-block" style="font-size: 10px;">Stumpings</small>
+                        <span class="fw-extrabold text-dark" id="stats-field-stumpings" style="font-size: 15px;">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== PANE 2: MY MATCHES (COMPATIBILITY) ==================== -->
+<div class="profile-pane animate-fade-in" id="pane-matches">
+    <div class="cric-card p-3 mb-4">
+        <h6 class="fw-bold mb-3 small text-secondary text-uppercase">Filters</h6>
+        <div class="row g-2">
+            <div class="col-6">
+                <select class="form-select form-select-sm" id="filter-match-team" onchange="filterMatchesHistory()">
+                    <option value="">All Teams</option>
+                </select>
+            </div>
+            <div class="col-6">
+                <select class="form-select form-select-sm" id="filter-match-venue" onchange="filterMatchesHistory()">
+                    <option value="">All Venues</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <h6 class="fw-bold mb-3 px-1">Played Matches History</h6>
+    <div id="player-matches-history-list"></div>
+</div>
+
+<!-- ==================== PANE 3: MY TEAMS (COMPATIBILITY) ==================== -->
+<div class="profile-pane animate-fade-in" id="pane-teams">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0">My Roster Teams</h6>
+        <button class="btn btn-danger btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#createTeamModal"><i class="fas fa-plus me-1"></i>Create Team</button>
+    </div>
+    <div id="player-teams-list-div" class="mb-4"></div>
+</div>
+
+<!-- ==================== PANE 4: MY TOURNAMENTS (COMPATIBILITY) ==================== -->
+<div class="profile-pane animate-fade-in" id="pane-tournaments">
+    <h6 class="fw-bold mb-3">Tournament Leagues History</h6>
+    <div class="cric-card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-warning text-dark fw-bold rounded-pill"><i class="fas fa-trophy me-1"></i> Champion</span>
+            <small class="text-muted">Summer League 2026</small>
+        </div>
+        <h5 class="fw-bold mb-1">Corporate Premier League</h5>
+        <p class="text-muted small mb-3">Nagpur Turf Arena</p>
+        <div class="row row-cols-3 text-center g-2 border-top pt-2">
+            <div class="col">
+                <small class="text-muted d-block" style="font-size: 10px;">Matches</small>
+                <span class="fw-bold">8</span>
+            </div>
+            <div class="col">
+                <small class="text-muted d-block" style="font-size: 10px;">Runs</small>
+                <span class="fw-bold">245</span>
+            </div>
+            <div class="col">
+                <small class="text-muted d-block" style="font-size: 10px;">Awards</small>
+                <span class="fw-bold text-warning">Best Batsman</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== PANE 5: ACHIEVEMENTS (COMPATIBILITY) ==================== -->
+<div class="profile-pane animate-fade-in" id="pane-achievements">
+    <h6 class="fw-bold mb-3">Gamified Cricket Badges</h6>
+    <div class="achievements-grid" id="achievements-badge-grid">
+        <div class="badge-card" id="badge-mvp">
+            <i class="fas fa-crown"></i>
+            <h6>MVP</h6>
+            <p>Runs &gt; 2000 & Wkts &gt; 50</p>
+        </div>
+        <div class="badge-card" id="badge-finisher">
+            <i class="fas fa-bolt"></i>
+            <h6>Finisher</h6>
+            <p>Not Outs &gt; 20</p>
+        </div>
+        <div class="badge-card" id="badge-yorker">
+            <i class="fas fa-fire"></i>
+            <h6>Yorker King</h6>
+            <p>Wickets &gt; 30</p>
+        </div>
+        <div class="badge-card" id="badge-century">
+            <i class="fas fa-star"></i>
+            <h6>Century Club</h6>
+            <p>100s &gt; 0</p>
+        </div>
+        <div class="badge-card" id="badge-captain">
+            <i class="fas fa-users-gear"></i>
+            <h6>Captain Cool</h6>
+            <p>Organize or Captain Wins</p>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== PANE 6: LEADERBOARD (COMPATIBILITY) ==================== -->
+<div class="profile-pane animate-fade-in" id="pane-leaderboard">
+    <div class="cric-card p-3 mb-4 text-center">
+        <h6 class="fw-bold mb-3 small text-secondary text-uppercase text-start">Select Categories</h6>
+        <div class="d-flex flex-row overflow-x-auto gap-2 pb-2" style="-webkit-overflow-scrolling: touch;">
+            <button class="btn btn-danger btn-sm rounded-pill px-3 flex-shrink-0" id="leader-tab-runs" onclick="switchLeaderboardType('runs')">Most Runs</button>
+            <button class="btn btn-light btn-sm border rounded-pill px-3 flex-shrink-0" id="leader-tab-wickets" onclick="switchLeaderboardType('wickets')">Most Wickets</button>
+            <button class="btn btn-light btn-sm border rounded-pill px-3 flex-shrink-0" id="leader-tab-mvp" onclick="switchLeaderboardType('mvp')">MVP Value</button>
+            <button class="btn btn-light btn-sm border rounded-pill px-3 flex-shrink-0" id="leader-tab-sr" onclick="switchLeaderboardType('sr')">Strike Rate</button>
+            <button class="btn btn-light btn-sm border rounded-pill px-3 flex-shrink-0" id="leader-tab-economy" onclick="switchLeaderboardType('economy')">Best Economy</button>
+        </div>
+    </div>
+    <h6 class="fw-bold mb-3" id="leaderboard-heading">Top Runs Leaders</h6>
+    <div id="leaderboard-list-div"></div>
+</div>
+
+<!-- ==================== PANE 7: STATISTICS (COMPATIBILITY) ==================== -->
+<div class="profile-pane animate-fade-in" id="pane-statistics">
+    <button class="btn btn-sm btn-light border rounded-pill px-3 mb-3 fw-bold text-start" onclick="switchPlayerTab('dashboard')"><i class="fas fa-arrow-left me-1"></i> Back to Profile</button>
+    <h6 class="fw-bold mb-3 text-start">Career Statistics Roster</h6>
+    <div class="d-grid gap-3">
+        <button class="btn btn-danger py-3 rounded-3 fw-bold" onclick="switchPlayerTab('dashboard'); switchProfileSection('batting');">Detailed Batting Records</button>
+        <button class="btn btn-success py-3 rounded-3 fw-bold" onclick="switchPlayerTab('dashboard'); switchProfileSection('bowling');">Detailed Bowling Records</button>
+        <button class="btn btn-secondary py-3 rounded-3 fw-bold" onclick="switchPlayerTab('dashboard'); switchProfileSection('fielding');">Detailed Fielding Records</button>
+    </div>
+</div>
+
+<!-- ==================== PANE 8: SETTINGS (EDIT PROFILE FORM) ==================== -->
+<div class="profile-pane animate-fade-in text-start" id="pane-settings">
+    <!-- Back to Profile Nav -->
+    <button class="btn btn-sm btn-light border rounded-pill px-3 mb-3 fw-bold" onclick="switchPlayerTab('dashboard')"><i class="fas fa-arrow-left me-1"></i> Back to Profile</button>
+    
+    <h5 class="fw-bold mb-3">Edit Profile Settings</h5>
+    
+    <div class="cric-card p-4 mb-4">
+        <form id="profile-settings-form" onsubmit="event.preventDefault(); saveProfileSettings();">
+            <h6 class="text-danger fw-bold border-bottom pb-2 mb-3">Account Details</h6>
+            
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold mb-1">Full Name</label>
+                <input type="text" id="settings-name" class="form-control rounded-3" style="font-size: 14px;" required>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold mb-1">Mobile Number</label>
+                <input type="tel" id="settings-mobile" class="form-control rounded-3" style="font-size: 14px;" required maxlength="10">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold mb-1">Email Address</label>
+                <input type="email" id="settings-email" class="form-control rounded-3" style="font-size: 14px;">
+            </div>
+
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label class="form-label text-muted small fw-bold mb-1">City</label>
+                    <input type="text" id="settings-city" class="form-control rounded-3" style="font-size: 14px;" required>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label text-muted small fw-bold mb-1">State</label>
+                    <input type="text" id="settings-state" class="form-control rounded-3" style="font-size: 14px;" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold mb-1">Date of Birth</label>
+                <input type="date" id="settings-dob" class="form-control rounded-3" style="font-size: 14px;" required>
+            </div>
+
+            <h6 class="text-danger fw-bold border-bottom pb-2 mb-3 mt-4">Cricket details</h6>
+            
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label class="form-label text-muted small fw-bold mb-1">Batting Style</label>
+                    <select id="settings-batting" class="form-select rounded-3" style="font-size: 13px;">
+                        <option value="Right Hand Batsman">Right Hand</option>
+                        <option value="Left Hand Batsman">Left Hand</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label text-muted small fw-bold mb-1">Bowling Style</label>
+                    <select id="settings-bowling" class="form-select rounded-3" style="font-size: 13px;">
+                        <option value="Right Arm Medium">RA Medium</option>
+                        <option value="Right Arm Off Break">RA Off Break</option>
+                        <option value="Leg Break">Leg Break</option>
+                        <option value="Left Arm Fast">LA Fast</option>
+                        <option value="Slow Left Arm Ortho">LA Orthodox</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label class="form-label text-muted small fw-bold mb-1">Cricket Role</label>
+                    <select id="settings-role" class="form-select rounded-3" style="font-size: 13px;">
+                        <option value="Batsman">Batsman</option>
+                        <option value="Bowler">Bowler</option>
+                        <option value="All Rounder">All Rounder</option>
+                        <option value="Wicketkeeper">Wicketkeeper</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label text-muted small fw-bold mb-1">Jersey Number</label>
+                    <input type="text" id="settings-jersey" class="form-control rounded-3" style="font-size: 14px;" required maxlength="3">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold mb-1">Favorite Shot</label>
+                <input type="text" id="settings-shot" class="form-control rounded-3" style="font-size: 14px;" placeholder="e.g. Pull Shot / Cover Drive">
+            </div>
+
+            <h6 class="text-danger fw-bold border-bottom pb-2 mb-3 mt-4">Media Branding</h6>
+            
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold mb-1">Avatar Profile Photo URL</label>
+                <input type="url" id="settings-avatar" class="form-control rounded-3" style="font-size: 14px;">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-muted small fw-bold mb-1">Cover Wallpaper Image URL</label>
+                <input type="url" id="settings-cover" class="form-control rounded-3" style="font-size: 14px;">
+            </div>
+
+            <h6 class="text-danger fw-bold border-bottom pb-2 mb-3 mt-4">Privacy Configs</h6>
+            
+            <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" id="settings-privacy-profile">
+                <label class="form-check-label text-muted small fw-bold">Public Player Profile (Allow anyone to search/invite)</label>
+            </div>
+            
+            <div class="form-check form-switch mb-4">
+                <input class="form-check-input" type="checkbox" id="settings-privacy-stats">
+                <label class="form-check-label text-muted small fw-bold">Public Statistics (Visible on leaderboards)</label>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-danger py-2.5 rounded-pill fw-bold"><i class="fas fa-floppy-disk me-1"></i>Save All Changes</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Logout Button -->
+    <div class="d-grid mb-4">
+        <button class="btn btn-outline-danger py-2.5 rounded-pill fw-bold" onclick="logoutUser()"><i class="fas fa-sign-out-alt me-1"></i> Logout from App</button>
+    </div>
+</div>
+
+<!-- ==================== PANE 9: PLAYER ADMIN PANEL (COMPATIBILITY) ==================== -->
+<div class="profile-pane animate-fade-in" id="pane-admin">
+    <button class="btn btn-sm btn-light border rounded-pill px-3 mb-3 fw-bold text-start" onclick="switchPlayerTab('dashboard')"><i class="fas fa-arrow-left me-1"></i> Back to Profile</button>
+    <div class="cric-card p-4 text-center mb-4 mt-2">
+        <div class="rounded-circle bg-danger bg-opacity-10 text-danger p-3 d-inline-flex mb-2" style="width: 60px; height: 60px; align-items: center; justify-content: center;">
+            <i class="fas fa-user-shield fa-2x"></i>
+        </div>
+        <h5 class="fw-bold mb-1">Organizer Mode Controls</h5>
+        <p class="text-muted small">Manage match setups, create rosters, and schedule leagues</p>
+    </div>
+
+    <div class="d-grid gap-3 mb-4">
+        <button class="btn-profile-primary py-3 fs-6 d-flex align-items-center justify-content-center" onclick="openAdminCreateMatch()"><i class="fas fa-baseball-bat-ball fa-lg me-2"></i> + Create Match</button>
+        <button class="btn btn-outline-danger py-3 rounded-pill fw-bold d-flex align-items-center justify-content-center" onclick="alert('Tournament wizard is available in Sidebar drawer Menu!')"><i class="fas fa-trophy fa-lg me-2"></i> + Create Tournament</button>
+        <button class="btn btn-outline-dark py-3 rounded-pill fw-bold d-flex align-items-center justify-content-center" data-bs-toggle="modal" data-bs-target="#createTeamModal"><i class="fas fa-users-rectangle fa-lg me-2"></i> + Register Team</button>
+    </div>
+</div>
+
+
+<!-- ==================== DIALOGS & CREATION MODALS ==================== -->
+
+<!-- Match Summary overlay scorecard -->
+<div class="modal fade" id="matchSummaryModal" tabindex="-1" aria-labelledby="matchSummaryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content" style="border-radius: var(--admin-radius-lg); height: 75vh;">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="matchSummaryModalLabel"><i class="fas fa-circle-info text-danger me-2"></i>Match scorecard Overview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-start">
+                <div class="text-center mb-4">
+                    <h5 class="fw-bold mb-1" id="sum-match-title">World Cup Final</h5>
+                    <span class="badge bg-success" id="sum-match-status">completed</span>
+                    <p class="text-muted small mt-2" id="sum-match-venue-time">Melbourne Cricket Ground • 2026-05-24</p>
+                </div>
+
+                <div class="card p-3 mb-3 border-0 bg-light rounded-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold" id="sum-team1-name">Bangladesh</span>
+                        <span class="fw-extrabold fs-5" id="sum-team1-score">156/4</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-0">
+                        <span class="fw-bold" id="sum-team2-name">Australia</span>
+                        <span class="fw-extrabold fs-5" id="sum-team2-score">157/2</span>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning text-center fw-bold py-2 rounded-3" id="sum-match-verdict">
+                    Australia won by 8 wickets
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchProfileSection(sectionId) {
+        // Toggle tab buttons active class
+        document.querySelectorAll(".profile-tab-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+        let activeBtn = document.getElementById("p-tab-" + sectionId);
+        if (activeBtn) activeBtn.classList.add("active");
+
+        // Toggle sub-panes visibility
+        document.querySelectorAll(".profile-sub-pane").forEach(pane => {
+            pane.classList.remove("active");
+        });
+        let activePane = document.getElementById("p-pane-" + sectionId);
+        if (activePane) activePane.classList.add("active");
+    }
+</script>

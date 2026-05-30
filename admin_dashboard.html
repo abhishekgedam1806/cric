@@ -1,0 +1,262 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "Super Admin Dashboard";
+</script>
+
+<!-- TOP KPI CARDS -->
+<div class="kpi-row">
+    <div class="kpi-card">
+        <div class="kpi-icon users">
+            <i class="fas fa-user-group"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Total Users</span>
+            <span class="kpi-value" id="val-total-users">12,458</span>
+            <span class="kpi-trend up"><i class="fas fa-circle-chevron-up"></i> 18.6%</span>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-icon teams">
+            <i class="fas fa-shield"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Total Teams</span>
+            <span class="kpi-value" id="val-total-teams">1,842</span>
+            <span class="kpi-trend up"><i class="fas fa-circle-chevron-up"></i> 12.4%</span>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-icon matches">
+            <i class="fas fa-tower-broadcast"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Live Matches</span>
+            <span class="kpi-value" id="val-live-matches">28</span>
+            <span class="kpi-trend up"><i class="fas fa-circle-chevron-up"></i> 7.7%</span>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-icon tournaments">
+            <i class="fas fa-trophy"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Tournaments</span>
+            <span class="kpi-value" id="val-tournaments">96</span>
+            <span class="kpi-trend up"><i class="fas fa-circle-chevron-up"></i> 14.3%</span>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-icon total-matches">
+            <i class="fas fa-cricket-bat-ball"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Total Matches</span>
+            <span class="kpi-value" id="val-total-matches">756</span>
+            <span class="kpi-trend up"><i class="fas fa-circle-chevron-up"></i> 16.1%</span>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-icon reports">
+            <i class="fas fa-circle-exclamation"></i>
+        </div>
+        <div class="kpi-details">
+            <span class="kpi-label">Reports</span>
+            <span class="kpi-value" id="val-reports">23</span>
+            <span class="kpi-trend down"><i class="fas fa-circle-chevron-down"></i> 4.3%</span>
+        </div>
+    </div>
+</div>
+
+<!-- DASHBOARD GRID -->
+<div class="dashboard-grid">
+    <!-- Overview Analytics (Line Chart Simulation) -->
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h5 class="admin-card-title">Overview Analytics</h5>
+            <select class="form-select form-select-sm w-auto">
+                <option>Last 30 Days</option>
+                <option>Last 6 Months</option>
+            </select>
+        </div>
+
+        <div class="graph-legend">
+            <div class="legend-item"><span class="legend-color users"></span> Users</div>
+            <div class="legend-item"><span class="legend-color teams"></span> Teams</div>
+            <div class="legend-item"><span class="legend-color matches"></span> Matches</div>
+        </div>
+
+        <div class="mock-graph-container">
+            <div class="mock-graph-bar-row">
+                <div class="mock-graph-bar-group">
+                    <div class="mock-graph-bars">
+                        <div class="mock-bar users" style="height: 40px;"></div>
+                        <div class="mock-bar teams" style="height: 25px;"></div>
+                        <div class="mock-bar matches" style="height: 15px;"></div>
+                    </div>
+                    <span class="mock-graph-label">May 10</span>
+                </div>
+                <div class="mock-graph-bar-group">
+                    <div class="mock-graph-bars">
+                        <div class="mock-bar users" style="height: 50px;"></div>
+                        <div class="mock-bar teams" style="height: 30px;"></div>
+                        <div class="mock-bar matches" style="height: 12px;"></div>
+                    </div>
+                    <span class="mock-graph-label">May 15</span>
+                </div>
+                <div class="mock-graph-bar-group">
+                    <div class="mock-graph-bars">
+                        <div class="mock-bar users" style="height: 70px;"></div>
+                        <div class="mock-bar teams" style="height: 35px;"></div>
+                        <div class="mock-bar matches" style="height: 18px;"></div>
+                    </div>
+                    <span class="mock-graph-label">May 20</span>
+                </div>
+                <div class="mock-graph-bar-group">
+                    <div class="mock-graph-bars">
+                        <div class="mock-bar users" style="height: 90px;"></div>
+                        <div class="mock-bar teams" style="height: 45px;"></div>
+                        <div class="mock-bar matches" style="height: 25px;"></div>
+                    </div>
+                    <span class="mock-graph-label">May 25</span>
+                </div>
+                <div class="mock-graph-bar-group">
+                    <div class="mock-graph-bars">
+                        <div class="mock-bar users" style="height: 110px;"></div>
+                        <div class="mock-bar teams" style="height: 50px;"></div>
+                        <div class="mock-bar matches" style="height: 35px;"></div>
+                    </div>
+                    <span class="mock-graph-label">May 30</span>
+                </div>
+                <div class="mock-graph-bar-group">
+                    <div class="mock-graph-bars">
+                        <div class="mock-bar users" style="height: 130px;"></div>
+                        <div class="mock-bar teams" style="height: 60px;"></div>
+                        <div class="mock-bar matches" style="height: 45px;"></div>
+                    </div>
+                    <span class="mock-graph-label">Jun 04</span>
+                </div>
+                <div class="mock-graph-bar-group">
+                    <div class="mock-graph-bars">
+                        <div class="mock-bar users" style="height: 150px;"></div>
+                        <div class="mock-bar teams" style="height: 75px;"></div>
+                        <div class="mock-bar matches" style="height: 50px;"></div>
+                    </div>
+                    <span class="mock-graph-label">Jun 09</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h5 class="admin-card-title">Recent Activities</h5>
+            <a href="javascript:void(0)" class="admin-card-action-link" onclick="loadAdminLogs()">View All</a>
+        </div>
+        <div class="activity-feed-list" id="recent-activity-list">
+            <!-- Dynamically Loaded Logs -->
+        </div>
+    </div>
+
+    <!-- Live Matches Side Column -->
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h5 class="admin-card-title">Live Matches</h5>
+            <a href="javascript:void(0)" class="admin-card-action-link" onclick="loadAdminMatches()">View All</a>
+        </div>
+        <div class="live-matches-column" id="live-matches-ticker">
+            <!-- Dynamically Loaded Matches -->
+        </div>
+    </div>
+</div>
+
+<!-- SECONDARY DASHBOARD GRID -->
+<div class="dashboard-grid-secondary">
+    <!-- Top Tournaments -->
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h5 class="admin-card-title">Top Tournaments</h5>
+            <a href="javascript:void(0)" class="admin-card-action-link" onclick="loadAdminTournaments()">View All</a>
+        </div>
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">#</th>
+                        <th>Tournament Name</th>
+                        <th>Teams</th>
+                        <th>Matches</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tournaments-table-tbody">
+                    <!-- Seeded Tournaments -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Top Teams -->
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h5 class="admin-card-title">Top Teams</h5>
+            <a href="javascript:void(0)" class="admin-card-action-link" onclick="loadAdminTeams()">View All</a>
+        </div>
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">#</th>
+                        <th>Team Name</th>
+                        <th>Matches</th>
+                        <th>Win %</th>
+                    </tr>
+                </thead>
+                <tbody id="teams-table-tbody">
+                    <!-- Seeded Teams -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- System Overview -->
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <h5 class="admin-card-title">System Overview</h5>
+        </div>
+        
+        <div class="donut-chart-wrapper">
+            <div class="donut-graphic">
+                <div class="donut-center">
+                    <span class="total">12,458</span>
+                    <span class="label">Total Users</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 my-3 small fw-bold">
+            <span class="text-success"><i class="fas fa-circle me-1"></i> Active (66%)</span>
+            <span class="text-danger"><i class="fas fa-circle me-1"></i> Inactive (25%)</span>
+            <span class="text-warning"><i class="fas fa-circle me-1"></i> Banned (9%)</span>
+        </div>
+
+        <div class="system-health-indicators border-top pt-3">
+            <div class="health-indicator-row">
+                <span><i class="fas fa-cloud text-primary"></i> Storage Used</span>
+                <span class="text-dark">68% / 100 GB</span>
+            </div>
+            <div class="health-indicator-row mt-2">
+                <span><i class="fas fa-server text-success"></i> Server Uptime</span>
+                <span class="text-success">99.98%</span>
+            </div>
+            <div class="health-indicator-row mt-2">
+                <span><i class="fas fa-shield-halved text-danger"></i> Daily Backups</span>
+                <span class="text-muted">Enabled</span>
+            </div>
+        </div>
+    </div>
+</div>

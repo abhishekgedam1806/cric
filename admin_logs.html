@@ -1,0 +1,25 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "Platform Security Logs";
+</script>
+
+<div class="admin-card">
+    <div class="admin-card-header mb-4">
+        <h5 class="admin-card-title">Security & Administrative Activity Audit Trail</h5>
+    </div>
+
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 100px;">Log ID</th>
+                    <th style="width: 200px;">Audit Timestamp</th>
+                    <th>Activity Detail</th>
+                    <th style="width: 150px;">Origin IP Address</th>
+                </tr>
+            </thead>
+            <tbody id="logs-table-tbody">
+                <!-- Dynamically Loaded via AJAX -->
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="animate-fade-in">
+	<div class="text-center my-4">
+		<div class="rounded-circle bg-danger bg-opacity-10 text-danger p-3 d-inline-flex mb-2" style="width: 60px; height: 60px; align-items: center; justify-content: center;">
+			<i class="fas fa-baseball-bat-ball fa-2x"></i>
+		</div>
+		<h3 class="fw-bold mb-1">Create New Match</h3>
+		<p class="text-muted small">Configure your teams and match settings</p>
+	</div>
+
+	<div class="cric-card p-4">
+		<!-- Match Title -->
+		<div class="mb-3">
+			<label class="form-label fw-semibold text-secondary">Match Title</label>
+			<div class="input-group">
+				<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-pen-nib"></i></span>
+				<input type="text" id="matchTitle" class="form-control border-start-0 ps-1" placeholder="e.g. World Cup Final" value="World Cup Final">
+			</div>
+		</div>
+
+		<!-- Team A & Team B Inputs -->
+		<div class="row mb-3">
+			<div class="col-12 col-md-6 mb-3 mb-md-0">
+				<label class="form-label fw-semibold text-secondary">Team 1 (Home)</label>
+				<div class="input-group">
+					<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-shield-halved text-primary"></i></span>
+					<input type="text" id="teamOne" class="form-control border-start-0 ps-1" placeholder="Enter Team 1" value="Bangladesh">
+				</div>
+			</div>
+			<div class="col-12 col-md-6">
+				<label class="form-label fw-semibold text-secondary">Team 2 (Away)</label>
+				<div class="input-group">
+					<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-shield-halved text-danger"></i></span>
+					<input type="text" id="teamTwo" class="form-control border-start-0 ps-1" placeholder="Enter Team 2" value="Australia">
+				</div>
+			</div>
+		</div>
+
+		<!-- Venue -->
+		<div class="mb-3">
+			<label class="form-label fw-semibold text-secondary">Match Venue</label>
+			<div class="input-group">
+				<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-location-dot"></i></span>
+				<input type="text" id="venue" class="form-control border-start-0 ps-1" placeholder="e.g. Melbourne Ground" value="The Melbourne Cricket Ground">
+			</div>
+		</div>
+
+		<!-- Starts At Date & Time -->
+		<div class="mb-4">
+			<label class="form-label fw-semibold text-secondary">Starts At</label>
+			<div class="input-group">
+				<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-calendar-days"></i></span>
+				<input type="datetime-local" id="startTime" class="form-control border-start-0 ps-1">
+			</div>
+		</div>
+
+		<!-- Next Button -->
+		<div class="d-grid">
+			<button class="btn-cric-red py-2.5 shadow-sm fs-6" onclick="matchDetailsSetup()"><i class="fas fa-arrow-right me-1"></i> Continue to Toss</button>
+		</div>
+	</div>
+</div>
+
+<script>
+	// Set default start time to today
+	let now = new Date();
+	now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+	document.querySelector("#startTime").value = now.toISOString().slice(0, 16);
+</script>

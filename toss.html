@@ -1,0 +1,131 @@
+<div class="animate-fade-in">
+	<div class="text-center my-4">
+		<div class="rounded-circle bg-warning bg-opacity-10 text-warning p-3 d-inline-flex mb-2" style="width: 60px; height: 60px; align-items: center; justify-content: center;">
+			<i class="fas fa-coins fa-2x"></i>
+		</div>
+		<h3 class="fw-bold mb-1">Coin Toss & Settings</h3>
+		<p class="text-muted small">Flip the coin and select innings choice</p>
+	</div>
+
+	<!-- Coin Flip Animation Section -->
+	<div class="cric-card text-center p-4 mb-4">
+		<h5 class="fw-bold mb-3 text-secondary">Interactive Toss Coin</h5>
+		<div class="coin-container">
+			<div class="coin" id="coin-graphic">
+				<div class="coin-face coin-front">HEADS</div>
+				<div class="coin-face coin-back">TAILS</div>
+			</div>
+		</div>
+		
+		<div class="d-flex justify-content-center gap-2 mt-3">
+			<button type="button" id="flip-heads-btn" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="triggerFlip('heads')">Heads</button>
+			<button type="button" id="flip-tails-btn" class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="triggerFlip('tails')">Tails</button>
+		</div>
+
+		<div class="alert alert-success py-2 px-3 rounded-3 mt-3 d-none fw-semibold text-center" id="toss-result-alert">
+			Toss Result
+		</div>
+	</div>
+
+	<!-- Toss Settings Form -->
+	<div class="cric-card p-4">
+		<!-- Toss Winner -->
+		<div class="mb-3">
+			<label class="form-label fw-semibold text-secondary">Toss Won By</label>
+			<div class="input-group">
+				<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-trophy"></i></span>
+				<select class="form-select border-start-0 ps-1" id="teamNames"></select>
+			</div>
+		</div>
+
+		<!-- Toss Choice -->
+		<div class="mb-3">
+			<label class="form-label fw-semibold text-secondary">Elected To</label>
+			<div class="input-group">
+				<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-hand-pointer"></i></span>
+				<select class="form-select border-start-0 ps-1" id="tossDecision">
+					<option value="bat">Bat</option>
+					<option value="field">Field</option>
+				</select>
+			</div>
+		</div>
+
+		<!-- Match Settings (Overs & Players) -->
+		<div class="row mb-4">
+			<div class="col-6">
+				<label class="form-label fw-semibold text-secondary">Total Overs</label>
+				<div class="input-group">
+					<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-clock"></i></span>
+					<select class="form-select border-start-0 ps-1" id="overs"></select>
+				</div>
+			</div>
+			<div class="col-6">
+				<label class="form-label fw-semibold text-secondary">Playing XI Size</label>
+				<div class="input-group">
+					<span class="input-group-text bg-light border-end-0 text-muted"><i class="fas fa-users"></i></span>
+					<select class="form-select border-start-0 ps-1" id="players"></select>
+				</div>
+			</div>
+		</div>
+
+		<!-- Next Button -->
+		<div class="d-grid">
+			<button class="btn-cric-red py-2.5 shadow-sm fs-6" onclick="tossOverAndPlay()"><i class="fas fa-circle-check me-1"></i> Continue to Lineups</button>
+		</div>
+	</div>
+</div>
+
+<script>
+	// Interactive Flip logic
+	let isFlipping = false;
+	
+	function triggerFlip(call) {
+		if (isFlipping) return;
+		isFlipping = true;
+		
+		let coin = document.querySelector("#coin-graphic");
+		let resultAlert = document.querySelector("#toss-result-alert");
+		
+		// Remove existing animations
+		coin.classList.remove("spin-heads", "spin-tails");
+		resultAlert.classList.add("d-none");
+		
+		// Determine result (50/50 chance)
+		let outcome = Math.random() < 0.5 ? "heads" : "tails";
+		
+		// Spin coin
+		setTimeout(() => {
+			if (outcome === "heads") {
+				coin.classList.add("spin-heads");
+			} else {
+				coin.classList.add("spin-tails");
+			}
+		}, 50);
+
+		// Show result after animation finishes (2.5s)
+		setTimeout(() => {
+			isFlipping = false;
+			resultAlert.classList.remove("d-none");
+			
+			let match = JSON.parse(localStorage.getItem("match"));
+			let wonTeam = "";
+			
+			if (outcome === call) {
+				// Call won (Home Team / Team 1 wins toss)
+				wonTeam = match.teams[0];
+				resultAlert.className = "alert alert-success py-2 px-3 rounded-3 mt-3 fw-semibold text-center animate-fade-in";
+				resultAlert.innerHTML = `<i class="fas fa-circle-check"></i> ${outcome.toUpperCase()}! You won the toss.`;
+			} else {
+				// Call lost (Away Team / Team 2 wins toss)
+				wonTeam = match.teams[1];
+				resultAlert.className = "alert alert-danger py-2 px-3 rounded-3 mt-3 fw-semibold text-center animate-fade-in";
+				resultAlert.innerHTML = `<i class="fas fa-circle-xmark"></i> ${outcome.toUpperCase()}! Opponent won the toss.`;
+			}
+			
+			// Auto select the toss winner dropdown
+			let selectEl = document.querySelector("#teamNames");
+			if (selectEl) selectEl.value = wonTeam;
+			
+		}, 2600);
+	}
+</script>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Login | Noob's Cricboard</title>
+    <link rel="icon" href="assets/images/logo.png">
+    <link rel="stylesheet" href="assets/admin-style.css?v=1.0.5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--admin-bg-gray);
+            font-family: var(--font-admin-primary);
+        }
+        .admin-login-card {
+            background-color: var(--admin-white);
+            border: 1px solid var(--admin-border);
+            border-radius: var(--admin-radius-lg);
+            box-shadow: var(--admin-shadow-lg);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .admin-login-logo {
+            background-color: var(--admin-primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.2);
+        }
+    </style>
+</head>
+<body class="admin-body">
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+            <div class="admin-login-logo">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            
+            <h4 class="fw-bold mb-1" style="font-family: var(--font-admin-title); font-size: 1.5rem;">Admin Control Center</h4>
+            <p class="text-muted small mb-4">Noob's Cricboard Operating Center</p>
+
+            <div id="admin-login-error" class="alert alert-danger d-none text-start p-3 small rounded-3" style="font-size: 13px;"></div>
+
+            <!-- Phone Number Input View -->
+            <div id="step-phone">
+                <div class="admin-settings-row mb-4">
+                    <div class="admin-form-group">
+                        <label>Mobile Number</label>
+                        <div class="d-flex align-items-center border rounded-3 p-2 bg-white" style="border-width: 1.5px !important; min-height: 48px;">
+                            <span class="fw-bold text-dark me-2 small">+91</span>
+                            <div style="width: 1.5px; height: 16px; background-color: var(--admin-border); margin-right: 8px;"></div>
+                            <input type="tel" id="admin-mobile" class="border-0 w-100 outline-none" placeholder="Enter administrative mobile" maxlength="10" style="font-size: 14px; font-weight: 500; outline: none;">
+                        </div>
+                        <div class="form-text text-start text-muted mt-1" style="font-size: 11px;">
+                            Super Admin Mobile: <strong>8888888888</strong> / Admin: <strong>7777777777</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-send-otp" class="btn-admin-action-primary w-100 py-3 rounded-3" onclick="sendAdminOtp()">Send Security Code</button>
+            </div>
+
+            <!-- OTP Input View (Hidden initially) -->
+            <div id="step-otp" class="d-none">
+                <div class="admin-settings-row mb-4">
+                    <div class="admin-form-group">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label>Enter 4-Digit Security Code</label>
+                            <span class="text-danger fw-bold small" style="font-size: 11px;">Mock Code: 1234</span>
+                        </div>
+                        <input type="text" id="admin-otp" class="admin-form-control text-center tracking-widest fs-4 fw-bold" placeholder="• • • •" maxlength="4" style="height: 48px;">
+                    </div>
+                </div>
+
+                <button type="button" id="btn-verify-otp" class="btn-admin-action-primary w-100 py-3 rounded-3 mb-2" onclick="verifyAdminOtp()">Verify & Authenticate</button>
+                <button type="button" class="btn btn-link btn-sm text-secondary w-100" onclick="backToPhone()">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let adminAuth = {
+            mobile: "",
+            otpSent: false
+        };
+
+        function sendAdminOtp() {
+            let mobile = document.querySelector("#admin-mobile").value.trim();
+            let errorEl = document.querySelector("#admin-login-error");
+            let btn = document.querySelector("#btn-send-otp");
+
+            errorEl.classList.add("d-none");
+
+            if (mobile.length < 10 || isNaN(mobile)) {
+                errorEl.innerText = "Please enter a valid 10-digit mobile number.";
+                errorEl.classList.remove("d-none");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending security code...';
+
+            let xhr = new XMLHttpRequest();
+            xhr.open("POST", "app/api.php?action=send_otp", true);
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.send(JSON.stringify({ mobile }));
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4) {
+                    btn.disabled = false;
+                    btn.innerHTML = 'Send Security Code';
+                    if (xhr.status == 200) {
+                        let res = JSON.parse(xhr.responseText);
+                        if (res.status === "success") {
+                            adminAuth.mobile = mobile;
+                            adminAuth.otpSent = true;
+                            document.querySelector("#step-phone").classList.add("d-none");
+                            document.querySelector("#step-otp").classList.remove("d-none");
+                        } else {
+                            errorEl.innerText = "Failed to send code: " + res.message;
+                            errorEl.classList.remove("d-none");
+                        }
+                    } else {
+                        errorEl.innerText = "Failed to connect to backend.";
+                        errorEl.classList.remove("d-none");
+                    }
+                }
+            };
+        }
+
+        function verifyAdminOtp() {
+            let otp = document.querySelector("#admin-otp").value.trim();
+            let errorEl = document.querySelector("#admin-login-error");
+            let btn = document.querySelector("#btn-verify-otp");
+
+            errorEl.classList.add("d-none");
+
+            if (otp !== "1234") {
+                errorEl.innerText = "Invalid security code. Try entering 1234.";
+                errorEl.classList.remove("d-none");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+
+            let xhr = new XMLHttpRequest();
+            xhr.open("POST", "app/api.php?action=verify_otp", true);
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.send(JSON.stringify({ mobile: adminAuth.mobile, otp }));
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4) {
+                    btn.disabled = false;
+                    btn.innerHTML = 'Verify & Authenticate';
+                    if (xhr.status == 200) {
+                        let res = JSON.parse(xhr.responseText);
+                        if (res.status === "success") {
+                            // Check administrative authorization
+                            let role = res.user ? res.user.role : '';
+                            if (role === 'super_admin' || role === 'admin') {
+                                localStorage.setItem("admin_user", JSON.stringify(res.user));
+                                window.location.href = "admin.html";
+                            } else {
+                                errorEl.innerText = "Access Denied: Administrative credentials required.";
+                                errorEl.classList.remove("d-none");
+                            }
+                        } else {
+                            errorEl.innerText = "Verification failed: " + res.message;
+                            errorEl.classList.remove("d-none");
+                        }
+                    } else {
+                        errorEl.innerText = "Failed to authenticate.";
+                        errorEl.classList.remove("d-none");
+                    }
+                }
+            };
+        }
+
+        function backToPhone() {
+            document.querySelector("#step-otp").classList.add("d-none");
+            document.querySelector("#step-phone").classList.remove("d-none");
+            document.querySelector("#admin-login-error").classList.add("d-none");
+            adminAuth.otpSent = false;
+        }
+    </script>
+</body>
+</html>

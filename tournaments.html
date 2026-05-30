@@ -1,0 +1,25 @@
+<div class="animate-fade-in">
+    <!-- Header tabs matching image 4 -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4 bg-white overflow-hidden">
+        <div class="d-flex text-center bg-light border-bottom">
+            <a href="javascript:void(0)" class="flex-fill py-3 fw-bold text-decoration-none border-bottom border-3 text-danger border-danger" id="tourn-tab-my" onclick="switchTournListTab('my')" style="font-size: 14px;">
+                My Tournaments
+            </a>
+            <a href="javascript:void(0)" class="flex-fill py-3 fw-bold text-decoration-none text-muted" id="tourn-tab-explore" onclick="switchTournListTab('explore')" style="font-size: 14px;">
+                Explore
+            </a>
+        </div>
+    </div>
+
+    <!-- Tournaments List Container -->
+    <div id="tournaments-cards-list" class="mb-4">
+        <!-- Loaded dynamically -->
+    </div>
+
+    <!-- Create Tournament Button matching mockup 4 -->
+    <div class="d-grid mb-4">
+        <button class="btn btn-danger py-3 rounded-pill fw-bold text-uppercase shadow-lg" onclick="viewCreateTournamentWizard()" style="font-size: 14px; letter-spacing: 0.5px;">
+            <i class="fas fa-plus me-1.5"></i> Create Tournament
+        </button>
+    </div>
+</div>

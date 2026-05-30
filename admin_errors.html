@@ -1,0 +1,27 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "System Exceptions Logging";
+</script>
+
+<div class="admin-card">
+    <div class="admin-card-header mb-4">
+        <h5 class="admin-card-title">Uncaught Scorer Exceptions & Javascript Crashes</h5>
+    </div>
+
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">Log ID</th>
+                    <th>Exception Message</th>
+                    <th>Source File / Position</th>
+                    <th>User ID</th>
+                    <th>Date Logged</th>
+                    <th>Stack Trace & Resolution</th>
+                </tr>
+            </thead>
+            <tbody id="errors-table-tbody">
+                <!-- Dynamically Loaded via AJAX -->
+            </tbody>
+        </table>
+    </div>
+</div>

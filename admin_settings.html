@@ -1,0 +1,58 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "Platform Settings";
+</script>
+
+<div class="admin-card">
+    <h5 class="admin-card-title mb-4">Cricket Operating Rules</h5>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="admin-settings-row">
+                <div class="admin-form-group">
+                    <label>Wide Ball Extra Runs Penalty</label>
+                    <input type="number" id="setting-wide_ball_runs" class="admin-form-control" value="1">
+                </div>
+                
+                <div class="admin-form-group mt-2">
+                    <label>No Ball Extra Runs Penalty</label>
+                    <input type="number" id="setting-no_ball_runs" class="admin-form-control" value="1">
+                </div>
+                
+                <div class="admin-form-group mt-2">
+                    <label>Powerplay Overs Limit</label>
+                    <input type="number" id="setting-powerplay_overs" class="admin-form-control" value="6">
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="admin-settings-row">
+                <div class="admin-form-group mt-3 d-flex align-items-center justify-content-between border rounded-3 p-3">
+                    <div>
+                        <div class="fw-bold small" style="font-size: 13px;">Free Hit Enabled</div>
+                        <div class="text-muted small" style="font-size: 11px;">Trigger free hit on front foot no ball extra penalty</div>
+                    </div>
+                    <label class="admin-switch">
+                        <input type="checkbox" id="setting-free_hit_enabled" checked>
+                        <span class="admin-switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="admin-form-group mt-3 d-flex align-items-center justify-content-between border rounded-3 p-3">
+                    <div>
+                        <div class="fw-bold small" style="font-size: 13px;">Super Over Rule</div>
+                        <div class="text-muted small" style="font-size: 11px;">Trigger super over in case of tie score card results</div>
+                    </div>
+                    <label class="admin-switch">
+                        <input type="checkbox" id="setting-super_over_enabled" checked>
+                        <span class="admin-switch-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 border-top pt-3 text-start">
+        <button type="button" class="btn-admin-action-primary px-4 py-2" onclick="saveSettingsSubmit()">Save Operating Parameters</button>
+    </div>
+</div>

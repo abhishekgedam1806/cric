@@ -1,0 +1,30 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "Notification & Broadcast Center";
+</script>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="admin-card">
+            <h5 class="admin-card-title mb-4">Send Mass Notification Broadcast</h5>
+            
+            <div class="admin-settings-row">
+                <div class="admin-form-group">
+                    <label>Broadcast Medium Channel</label>
+                    <select id="broadcast-type" class="form-select border rounded-3 p-2" style="font-size: 13px;">
+                        <option value="sms">SMS Alert Messages</option>
+                        <option value="email">Email Newsletters</option>
+                    </select>
+                </div>
+                
+                <div class="admin-form-group mt-3">
+                    <label>Message Content Body</label>
+                    <textarea id="broadcast-msg" class="admin-form-control" rows="6" placeholder="Type notification details (e.g. platform update notice, tournament invites)..."></textarea>
+                </div>
+                
+                <div class="mt-4 text-start">
+                    <button type="button" class="btn-admin-action-primary w-100 py-3" onclick="sendBroadcastSubmit()">Broadcast to All Users</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

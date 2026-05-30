@@ -1,0 +1,79 @@
+<div class="animate-fade-in">
+    <!-- Back Button & Header -->
+    <div class="d-flex align-items-center mb-3">
+        <button class="btn btn-light rounded-circle shadow-sm me-3" onclick="loadTeams()" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-arrow-left text-secondary"></i>
+        </button>
+        <div>
+            <h4 class="fw-bold mb-0">Team Dashboard</h4>
+            <small class="text-muted">Manage your squad and players</small>
+        </div>
+    </div>
+
+    <!-- Team Hero Block matching image 10 -->
+    <div class="cric-card p-4 text-center mb-4 bg-white shadow-sm border border-light position-relative" style="border-radius: var(--admin-radius-lg);">
+        <div class="position-absolute top-0 start-50 translate-middle-x mt-n4" style="margin-top: -30px;">
+            <img src="https://images.unsplash.com/photo-1540747737956-37872404f802?auto=format&fit=crop&w=100&h=100&q=80" id="team-view-logo" class="rounded-4 border border-4 border-white shadow-md" style="width: 68px; height: 68px; object-fit: cover;">
+        </div>
+        <div class="mt-4">
+            <h4 class="fw-extrabold text-dark mb-0 d-inline-flex align-items-center" id="team-view-name">Skywalkers</h4>
+            <p class="text-muted small mb-3">Professional Local Roster Club</p>
+        </div>
+
+        <div class="row text-center g-2 border-top pt-3 mt-2">
+            <div class="col-3">
+                <small class="text-muted d-block" style="font-size: 10px; text-transform: uppercase; font-weight: 600;">Players</small>
+                <span class="fw-extrabold text-dark fs-5" id="team-view-stat-players">14</span>
+            </div>
+            <div class="col-3 border-start">
+                <small class="text-muted d-block" style="font-size: 10px; text-transform: uppercase; font-weight: 600;">Matches</small>
+                <span class="fw-extrabold text-dark fs-5" id="team-view-stat-matches">28</span>
+            </div>
+            <div class="col-3 border-start">
+                <small class="text-muted d-block" style="font-size: 10px; text-transform: uppercase; font-weight: 600;">Won</small>
+                <span class="fw-extrabold text-success fs-5" id="team-view-stat-wins">18</span>
+            </div>
+            <div class="col-3 border-start">
+                <small class="text-muted d-block" style="font-size: 10px; text-transform: uppercase; font-weight: 600;">Win %</small>
+                <span class="fw-extrabold text-primary fs-5" id="team-view-stat-pct">64%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Members section matching image 10 -->
+    <h6 class="fw-bold mb-3 px-1 text-secondary text-uppercase small">Team Members</h6>
+    <input type="hidden" id="team-view-id">
+    
+    <div id="team-view-members-list" class="list-group shadow-sm rounded-4 bg-white mb-4 border border-light overflow-hidden">
+        <!-- Loaded dynamically -->
+    </div>
+
+    <!-- Add Player Button matching image 10 -->
+    <div class="d-grid mb-4">
+        <button class="btn btn-success py-3 rounded-pill fw-bold text-uppercase shadow-lg" onclick="openTeamViewSearchModal()" style="font-size: 14px; letter-spacing: 0.5px;">
+            <i class="fas fa-plus me-1.5"></i> Add Player
+        </button>
+    </div>
+</div>
+
+<!-- Add Player Modal inside Team view -->
+<div class="modal fade" id="teamViewAddPlayerModal" tabindex="-1" aria-labelledby="teamViewAddPlayerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: var(--admin-radius-lg);">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="teamViewAddPlayerModalLabel"><i class="fas fa-user-plus text-success me-2"></i>Add Player to Team</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex gap-2 mb-3">
+                    <input type="text" class="form-control form-control-sm" id="team-view-search-input" placeholder="Search by name or phone...">
+                    <button class="btn btn-success btn-sm px-3 rounded-pill" onclick="searchPlayersForTeamView()">Search</button>
+                </div>
+                
+                <div id="team-view-search-results" class="list-group small" style="max-height: 200px; overflow-y: auto;">
+                    <!-- Results loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

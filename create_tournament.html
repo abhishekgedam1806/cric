@@ -1,0 +1,250 @@
+<style>
+    .wizard-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin-bottom: 30px;
+    }
+    
+    .wizard-steps::before {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--admin-border);
+        z-index: 1;
+    }
+    
+    .wizard-step-item {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        width: 60px;
+    }
+    
+    .wizard-step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #ffffff;
+        border: 2px solid var(--admin-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 6px auto;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--admin-text-muted);
+        transition: all 0.3s;
+    }
+    
+    .wizard-step-item.active .wizard-step-circle {
+        background-color: var(--admin-primary);
+        border-color: var(--admin-primary);
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(229,57,53,0.3);
+    }
+    
+    .wizard-step-item.completed .wizard-step-circle {
+        background-color: #16A34A;
+        border-color: #16A34A;
+        color: #ffffff;
+    }
+    
+    .wizard-step-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--admin-text-muted);
+        text-transform: uppercase;
+    }
+    
+    .wizard-step-item.active .wizard-step-label {
+        color: var(--admin-primary);
+    }
+    
+    .wizard-step-item.completed .wizard-step-label {
+        color: #16A34A;
+    }
+</style>
+
+<div class="animate-fade-in card p-4 border-0 shadow-sm rounded-4 bg-white">
+    <!-- Wizard Header matching image 5, 6, 7 -->
+    <div class="wizard-steps">
+        <div class="wizard-step-item active" id="step-header-1">
+            <div class="wizard-step-circle">1</div>
+            <div class="wizard-step-label">Details</div>
+        </div>
+        <div class="wizard-step-item" id="step-header-2">
+            <div class="wizard-step-circle">2</div>
+            <div class="wizard-step-label">Teams</div>
+        </div>
+        <div class="wizard-step-item" id="step-header-3">
+            <div class="wizard-step-circle">3</div>
+            <div class="wizard-step-label">Format</div>
+        </div>
+        <div class="wizard-step-item" id="step-header-4">
+            <div class="wizard-step-circle">4</div>
+            <div class="wizard-step-label">Review</div>
+        </div>
+    </div>
+
+    <!-- ==================== STEP 1: DETAILS ==================== -->
+    <div class="wizard-content-step" id="step-pane-1">
+        <h5 class="fw-bold mb-3"><i class="fas fa-circle-info text-danger me-2"></i>Tournament Details</h5>
+        <div class="mb-3">
+            <label class="form-label text-muted small fw-bold mb-1">Tournament Name</label>
+            <input type="text" id="wiz-name" class="form-control rounded-3" placeholder="e.g. Summer Cup 2024" value="Summer Cup 2024" required>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label text-muted small fw-bold mb-1">Tournament Type</label>
+            <select id="wiz-type" class="form-select rounded-3">
+                <option value="T20" selected>T20</option>
+                <option value="T10">T10</option>
+                <option value="T5">T5 (Super Over Style)</option>
+                <option value="One Day">One Day Match (50 Overs)</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label class="form-label text-muted small fw-bold mb-1">Start Date</label>
+                <input type="date" id="wiz-start-date" class="form-control rounded-3" value="2024-05-12" required>
+            </div>
+            <div class="col-6 mb-3">
+                <label class="form-label text-muted small fw-bold mb-1">End Date</label>
+                <input type="date" id="wiz-end-date" class="form-control rounded-3" value="2024-05-25" required>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label text-muted small fw-bold mb-1">Stadium Venue</label>
+            <input type="text" id="wiz-venue" class="form-control rounded-3" placeholder="e.g. Greenfield Cricket Ground" value="Greenfield Cricket Ground" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label text-muted small fw-bold mb-1">Description (Optional)</label>
+            <textarea id="wiz-desc" class="form-control rounded-3" rows="2" placeholder="e.g. Annual summer cricket tournament.">Annual summer cricket tournament.</textarea>
+        </div>
+
+        <div class="d-grid">
+            <button class="btn btn-danger py-2.5 rounded-pill fw-bold" onclick="goToWizardStep(2)">Next Step <i class="fas fa-arrow-right ms-1"></i></button>
+        </div>
+    </div>
+
+    <!-- ==================== STEP 2: ADD TEAMS ==================== -->
+    <div class="wizard-content-step d-none" id="step-pane-2">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0"><i class="fas fa-users text-danger me-2"></i>Select Teams</h5>
+            <span class="badge bg-danger rounded-pill fw-bold" id="wiz-teams-counter-badge" style="font-size: 11px;">0 Teams Added</span>
+        </div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text bg-white border-end-0 text-muted"><i class="fas fa-magnifying-glass"></i></span>
+            <input type="text" id="wiz-teams-search" class="form-control border-start-0" placeholder="Search teams..." onkeyup="filterWizardTeams()">
+        </div>
+
+        <!-- Scrollable Teams list checklist -->
+        <div class="list-group rounded-3 border-light overflow-y-auto mb-4" style="max-height: 250px;" id="wiz-teams-list-group">
+            <!-- Dyn Loaded -->
+        </div>
+
+        <div class="row g-2">
+            <div class="col-6">
+                <button class="btn btn-outline-secondary w-100 py-2.5 rounded-pill fw-bold" onclick="goToWizardStep(1)"><i class="fas fa-arrow-left me-1"></i> Back</button>
+            </div>
+            <div class="col-6">
+                <button class="btn btn-danger w-100 py-2.5 rounded-pill fw-bold" onclick="goToWizardStep(3)">Next Step <i class="fas fa-arrow-right ms-1"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STEP 3: FORMAT ==================== -->
+    <div class="wizard-content-step d-none" id="step-pane-3">
+        <h5 class="fw-bold mb-3"><i class="fas fa-trophy text-danger me-2"></i>Tournament Format</h5>
+        
+        <label class="form-label text-muted small fw-bold mb-1">Select Format</label>
+        <div class="form-check p-3 border border-light rounded-3 mb-2" style="background-color: #fafafa; cursor: pointer;" onclick="document.getElementById('wiz-format-league').checked=true">
+            <input class="form-check-input ms-0 me-2" type="radio" name="wiz-format" id="wiz-format-league" value="League" checked>
+            <label class="form-check-label fw-bold d-block" for="wiz-format-league">
+                League
+                <small class="text-muted d-block font-normal mt-0.5" style="font-size: 11px;">Round robin league matches (Everyone plays everyone)</small>
+            </label>
+        </div>
+
+        <div class="form-check p-3 border border-light rounded-3 mb-2" style="background-color: #fafafa; cursor: pointer;" onclick="document.getElementById('wiz-format-knockout').checked=true">
+            <input class="form-check-input ms-0 me-2" type="radio" name="wiz-format" id="wiz-format-knockout" value="Knockout">
+            <label class="form-check-label fw-bold d-block" for="wiz-format-knockout">
+                Knockout
+                <small class="text-muted d-block font-normal mt-0.5" style="font-size: 11px;">Single/double elimination (Loser gets eliminated)</small>
+            </label>
+        </div>
+
+        <div class="form-check p-3 border border-light rounded-3 mb-2" style="background-color: #fafafa; cursor: pointer;" onclick="document.getElementById('wiz-format-both').checked=true">
+            <input class="form-check-input ms-0 me-2" type="radio" name="wiz-format" id="wiz-format-both" value="League + Knockout">
+            <label class="form-check-label fw-bold d-block" for="wiz-format-both">
+                League + Knockout
+                <small class="text-muted d-block font-normal mt-0.5" style="font-size: 11px;">Group stages followed by knockout stage</small>
+            </label>
+        </div>
+
+        <!-- Points system setup -->
+        <h6 class="text-danger fw-bold border-bottom pb-2 mb-3 mt-4">Points System Settings</h6>
+        <div class="row text-center g-2 mb-4">
+            <div class="col-3">
+                <small class="text-muted d-block mb-1 font-semibold" style="font-size: 10px;">Win</small>
+                <input type="number" id="wiz-points-win" class="form-control text-center rounded-3 fw-bold" value="2">
+            </div>
+            <div class="col-3">
+                <small class="text-muted d-block mb-1 font-semibold" style="font-size: 10px;">Tie</small>
+                <input type="number" id="wiz-points-tie" class="form-control text-center rounded-3 fw-bold" value="1">
+            </div>
+            <div class="col-3">
+                <small class="text-muted d-block mb-1 font-semibold" style="font-size: 10px;">No Result</small>
+                <input type="number" id="wiz-points-nr" class="form-control text-center rounded-3 fw-bold" value="1">
+            </div>
+            <div class="col-3">
+                <small class="text-muted d-block mb-1 font-semibold" style="font-size: 10px;">Loss</small>
+                <input type="number" id="wiz-points-loss" class="form-control text-center rounded-3 fw-bold" value="0">
+            </div>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-6">
+                <button class="btn btn-outline-secondary w-100 py-2.5 rounded-pill fw-bold" onclick="goToWizardStep(2)"><i class="fas fa-arrow-left me-1"></i> Back</button>
+            </div>
+            <div class="col-6">
+                <button class="btn btn-danger w-100 py-2.5 rounded-pill fw-bold" onclick="goToWizardStep(4)">Next Step <i class="fas fa-arrow-right ms-1"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STEP 4: REVIEW ==================== -->
+    <div class="wizard-content-step d-none" id="step-pane-4">
+        <h5 class="fw-bold mb-3"><i class="fas fa-circle-check text-danger me-2"></i>Review &amp; Publish</h5>
+        
+        <div class="card p-3 bg-light border-0 rounded-3 mb-4 small">
+            <div class="row row-cols-2 g-2">
+                <div><span class="text-muted">Name:</span> <strong id="wiz-rev-name">Summer Cup 2024</strong></div>
+                <div><span class="text-muted">Type:</span> <strong id="wiz-rev-type">T20</strong></div>
+                <div><span class="text-muted">Start:</span> <strong id="wiz-rev-start">12 May 2024</strong></div>
+                <div><span class="text-muted">End:</span> <strong id="wiz-rev-end">25 May 2024</strong></div>
+                <div class="col-12"><span class="text-muted">Venue:</span> <strong id="wiz-rev-venue">Greenfield Cricket Ground</strong></div>
+                <div class="col-12"><span class="text-muted">Format:</span> <strong id="wiz-rev-format">League</strong></div>
+                <div class="col-12"><span class="text-muted">Teams count:</span> <strong id="wiz-rev-teams-count">0 teams</strong></div>
+                <div class="col-12"><span class="text-muted">Points System:</span> <strong>Win <span id="wiz-rev-win">2</span>, Tie <span id="wiz-rev-tie">1</span>, Loss <span id="wiz-rev-loss">0</span></strong></div>
+            </div>
+        </div>
+
+        <div class="row g-2">
+            <div class="col-6">
+                <button class="btn btn-outline-secondary w-100 py-2.5 rounded-pill fw-bold" onclick="goToWizardStep(3)"><i class="fas fa-arrow-left me-1"></i> Back</button>
+            </div>
+            <div class="col-6">
+                <button class="btn btn-danger w-100 py-2.5 rounded-pill fw-bold" onclick="submitWizardTournament()"><i class="fas fa-paper-plane me-1"></i> Publish</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,1214 @@
+<!-- ============================================================
+     LIVE CRICKET MATCH DASHBOARD — play.html
+     All styles are self-contained so this fragment renders
+     correctly when loaded via AJAX into #main-container.
+     ============================================================ -->
+
+<style>
+/* ── Google Font (Outfit) ── */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+  --g:  #0F9D58;   /* cricket green      */
+  --gr: #0B8040;   /* green hover        */
+  --r:  #EA4335;   /* live red           */
+  --b:  #1A73E8;   /* accent blue        */
+  --y:  #FBBC05;   /* yellow/amber       */
+  --bg: #FFFFFF;   /* page background    */
+  --sf: #F8F9FA;   /* surface / card bg  */
+  --br: #E8EAED;   /* border             */
+  --t1: #202124;   /* primary text       */
+  --t2: #5F6368;   /* secondary text     */
+  --rad: 14px;
+}
+
+/* ── Base Reset ── */
+.ld { all:unset; display:block; }
+.ld *, .ld *::before, .ld *::after { box-sizing:border-box; }
+.ld { font-family:'Outfit',sans-serif; background:var(--bg); color:var(--t1); }
+
+/* ── Animations ── */
+@keyframes fadeIn  { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pulse   { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:.4} }
+@keyframes shimmer { from{background-position:-200% 0} to{background-position:200% 0} }
+
+.ld { animation: fadeIn .3s ease both; }
+
+/* ═══════════════════════════════════════════════════════
+   TOP HEADER BAR
+══════════════════════════════════════════════════════════ */
+.ph-header {
+  display:flex; align-items:center; gap:8px;
+  padding:10px 14px;
+  background:#fff;
+  border-bottom:1.5px solid var(--br);
+  position:sticky; top:0; z-index:200;
+}
+.ph-back-btn {
+  width:36px; height:36px; border:none; background:var(--sf);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:15px; color:var(--t1); flex-shrink:0;
+  transition:background .2s;
+}
+.ph-back-btn:hover { background:var(--br); }
+.ph-header-center { flex:1; text-align:center; }
+.ph-title { font-size:15px; font-weight:800; color:var(--t1); margin:0; line-height:1.2; }
+.ph-subtitle { font-size:11px; color:var(--t2); font-weight:500; margin:0; }
+.ph-icon-btn {
+  width:36px; height:36px; border:none; background:none;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%; cursor:pointer; font-size:16px; color:var(--t2);
+  transition:background .2s;
+}
+.ph-icon-btn:hover { background:var(--sf); }
+
+/* ═══════════════════════════════════════════════════════
+   LIVE STATUS BANNER
+══════════════════════════════════════════════════════════ */
+.ph-live-banner {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:8px 16px;
+  background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%);
+  border-bottom:1px solid #bbf7d0;
+}
+.ph-live-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(15,157,88,.12); color:var(--g);
+  padding:4px 10px; border-radius:20px;
+  font-weight:800; font-size:11px; text-transform:uppercase; letter-spacing:.6px;
+  border:1px solid rgba(15,157,88,.25);
+}
+.ph-live-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:var(--g); animation:pulse 1.5s infinite;
+}
+.ph-watch-btn {
+  background:var(--r); color:#fff; border:none;
+  font-size:11px; font-weight:700; padding:6px 12px;
+  border-radius:50px; display:inline-flex; align-items:center; gap:5px;
+  cursor:pointer; box-shadow:0 4px 10px rgba(234,67,53,.25);
+  transition:transform .15s, box-shadow .15s;
+}
+.ph-watch-btn:hover { transform:translateY(-1px); box-shadow:0 6px 14px rgba(234,67,53,.3); }
+
+/* ═══════════════════════════════════════════════════════
+   SCORE HERO CARD
+══════════════════════════════════════════════════════════ */
+.ph-hero {
+  margin:14px 14px 0;
+  background:linear-gradient(135deg,#0f9d58 0%,#0b8040 100%);
+  border-radius:20px;
+  padding:18px 16px 14px;
+  box-shadow:0 8px 24px rgba(15,157,88,.25);
+  color:#fff;
+}
+.ph-teams-row {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:14px;
+}
+.ph-team-side {
+  display:flex; flex-direction:column; align-items:center; gap:6px; width:38%;
+}
+.ph-logo-container {
+  width:52px; height:52px; border-radius:50%;
+  position:relative; display:flex; align-items:center; justify-content:center;
+}
+.ph-team-logo {
+  width:52px; height:52px; border-radius:50%;
+  object-fit:cover;
+  border:2.5px solid rgba(255,255,255,.5);
+  background:#fff; padding:2px;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.ph-logo-fallback {
+  width:52px; height:52px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800; color:#fff;
+  background:rgba(255,255,255,0.2);
+  border:2px solid rgba(255,255,255,0.6);
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  text-shadow:0 1px 2px rgba(0,0,0,0.25);
+  text-transform:uppercase; letter-spacing:0.5px;
+}
+.ph-team-name {
+  font-size:12.5px; font-weight:700; color:#fff;
+  text-align:center; line-height:1.3; margin:0;
+  text-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.ph-vs-badge {
+  font-size:11px; font-weight:800; color:rgba(255,255,255,.7);
+  background:rgba(255,255,255,.15); backdrop-filter:blur(4px);
+  padding:4px 10px; border-radius:8px;
+  border:1px solid rgba(255,255,255,.2);
+}
+/* Score block */
+.ph-score-block { text-align:center; }
+.ph-batting-label {
+  font-size:11px; color:rgba(255,255,255,.75); font-weight:600;
+  text-transform:uppercase; letter-spacing:.4px; margin-bottom:2px;
+}
+.ph-score-main {
+  font-size:46px; font-weight:900; color:#fff; line-height:1;
+  text-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.ph-overs-text {
+  font-size:13px; font-weight:600; color:rgba(255,255,255,.8);
+  margin:4px 0;
+}
+.ph-rates-row {
+  display:flex; justify-content:center; gap:18px;
+  background:rgba(0,0,0,.12); border-radius:8px;
+  padding:6px 0; margin-top:8px;
+}
+.ph-rate-item { font-size:11px; color:rgba(255,255,255,.75); font-weight:600; }
+.ph-rate-val  { color:#fff; font-weight:800; }
+
+/* ═══════════════════════════════════════════════════════
+   MATCH STATUS STRIP
+══════════════════════════════════════════════════════════ */
+.ph-verdict-strip {
+  margin:10px 14px;
+  background:#fffbeb; border:1px dashed #f59e0b;
+  border-radius:10px; padding:10px 14px; text-align:center;
+}
+.ph-verdict-text {
+  font-size:12.5px; font-weight:700; color:#92400e; margin:0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ACTIVE PLAYERS CARD
+══════════════════════════════════════════════════════════ */
+.ph-players-card {
+  margin:0 14px 12px;
+  background:#fff; border:1px solid var(--br);
+  border-radius:var(--rad); overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,.03);
+}
+.ph-section-title {
+  font-size:10px; font-weight:800; color:var(--t2);
+  text-transform:uppercase; letter-spacing:.6px;
+  padding:8px 14px; background:var(--sf);
+  border-bottom:1px solid var(--br); margin:0;
+}
+/* Player table — replaces old div-grid approach */
+.ph-player-table {
+  width:100%; border-collapse:collapse;
+  font-size:12.5px; font-weight:600; color:var(--t1);
+  table-layout:fixed;
+}
+.ph-player-hdr { background:var(--sf); border-bottom:1px solid var(--br); }
+.ph-th-l, .ph-th-c, .ph-th-r {
+  font-size:10px; font-weight:700; color:var(--t2);
+  text-transform:uppercase; letter-spacing:.4px;
+  padding:8px 10px; white-space:nowrap;
+}
+.ph-th-l { text-align:left; }
+.ph-th-c { text-align:center; }
+.ph-th-r { text-align:right; }
+.ph-td-l, .ph-td-c, .ph-td-r {
+  padding:9px 10px; border-bottom:1px solid var(--sf);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.ph-td-l { text-align:left; max-width:0; }
+.ph-td-c { text-align:center; }
+.ph-td-r { text-align:right; }
+.ph-sel  { color:var(--r); font-weight:700; }
+/* striker star badge */
+.striker-indicator-star { color:var(--y); font-size:9px; margin-left:3px; }
+/* keep old grid alive for anything else that still uses it */
+.ph-stats-grid {
+  display:grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr 1.3fr;
+  align-items:center;
+  font-size:12.5px; padding:9px 14px;
+  border-bottom:1px solid var(--sf);
+  color:var(--t1); font-weight:600;
+}
+.ph-stats-grid.hdr {
+  font-size:10px; color:var(--t2); font-weight:700;
+  text-transform:uppercase; background:var(--sf);
+  border-bottom:1px solid var(--br);
+}
+.ph-txt-c { text-align:center; }
+.ph-txt-r { text-align:right; }
+.ph-star  { color:var(--y); font-size:9px; }
+
+/* ═══════════════════════════════════════════════════════
+   THIS OVER CHIPS
+══════════════════════════════════════════════════════════ */
+.ph-over-card {
+  margin:0 14px 12px;
+  background:#fff; border:1px solid var(--br); border-radius:var(--rad);
+  padding:11px 14px;
+  display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 2px 8px rgba(0,0,0,.03);
+}
+.ph-over-label {
+  font-size:10px; font-weight:800; color:var(--t2);
+  text-transform:uppercase; letter-spacing:.5px; flex-shrink:0; margin-right:10px;
+}
+.ph-chips-row { display:flex; gap:6px; overflow-x:auto; }
+.ph-chip {
+  width:30px; height:30px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:800; flex-shrink:0;
+  transition:transform .1s;
+}
+.ph-chip:hover { transform:scale(1.1); }
+.ph-chip.dot    { background:#e8eaed; color:var(--t2); }
+.ph-chip.one,.ph-chip.two,.ph-chip.three
+                { background:rgba(26,115,232,.1); color:var(--b); border:1.5px solid rgba(26,115,232,.25); }
+.ph-chip.four   { background:rgba(15,157,88,.12); color:var(--gr); border:1.5px solid rgba(15,157,88,.3); }
+.ph-chip.six    { background:rgba(15,157,88,.22); color:#086638; border:1.5px solid #0b8040; font-size:12px; }
+.ph-chip.wicket { background:rgba(234,67,53,.12); color:var(--r); border:1.5px solid rgba(234,67,53,.4); }
+.ph-chip.wide   { background:rgba(251,188,5,.15); color:#b06000; border:1.5px solid #fbbc05; }
+.ph-chip.noball { background:rgba(251,188,5,.25); color:#7b4b00; border:1.5px solid #f59e0b; }
+.ph-chip.bye,.ph-chip.lb
+                { background:rgba(100,116,139,.1); color:#475569; border:1.5px solid rgba(100,116,139,.3); }
+
+/* ═══════════════════════════════════════════════════════
+   SCORING CONTROL PANEL
+══════════════════════════════════════════════════════════ */
+.ph-scoring-card {
+  margin:0 14px 12px;
+  background:#fff; border:1px solid var(--br);
+  border-radius:var(--rad); padding:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,.04);
+}
+.ph-scoring-card.score-counter {} /* JS uses this class */
+
+/* Row 1 — Runs */
+.ph-row1 {
+  display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin-bottom:10px;
+}
+.ph-btn-run {
+  height:48px; border:none; border-radius:12px;
+  background:var(--g); color:#fff;
+  font-size:18px; font-weight:800;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 10px rgba(15,157,88,.2);
+  transition:transform .1s, box-shadow .1s;
+  position:relative; overflow:hidden;
+}
+.ph-btn-run::after {
+  content:''; position:absolute; inset:0;
+  background:rgba(255,255,255,0); transition:background .1s;
+}
+.ph-btn-run:hover { box-shadow:0 6px 14px rgba(15,157,88,.3); }
+.ph-btn-run:active { transform:scale(.94); box-shadow:none; }
+
+/* Row 2 — Actions */
+.ph-row2 {
+  display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:10px;
+}
+.ph-btn-act {
+  height:42px; border-radius:10px;
+  font-size:13px; font-weight:800; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .1s, opacity .1s;
+  border:1.5px solid var(--br);
+  background:var(--sf); color:var(--t1);
+}
+.ph-btn-act:active { transform:scale(.93); }
+.ph-btn-act.wkt {
+  background:var(--r); color:#fff; border-color:var(--r);
+  box-shadow:0 4px 10px rgba(234,67,53,.25);
+}
+.ph-btn-act.wd  { background:rgba(251,188,5,.1); color:#b06000; border-color:rgba(251,188,5,.5); }
+.ph-btn-act.nb  { background:rgba(251,188,5,.15); color:#7b4b00; border-color:#f59e0b; }
+.ph-btn-act.lb  { background:rgba(100,116,139,.08); color:#475569; border-color:rgba(100,116,139,.3); }
+.ph-btn-act.bye { background:rgba(100,116,139,.08); color:#475569; border-color:rgba(100,116,139,.3); }
+
+/* Row 3 — Controls */
+.ph-row3 { display:grid; grid-template-columns:1fr 1.3fr; gap:10px; }
+.ph-btn-ctrl {
+  height:44px; border-radius:10px;
+  font-size:13px; font-weight:700; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  transition:background .15s, transform .1s;
+}
+.ph-btn-ctrl:active { transform:scale(.95); }
+.ph-btn-undo {
+  background:#fff; border:1.5px solid var(--br); color:var(--t2);
+}
+.ph-btn-undo:hover { background:var(--sf); }
+.ph-btn-over {
+  background:#fff; border:1.5px solid var(--g); color:var(--g);
+}
+.ph-btn-over:hover { background:rgba(15,157,88,.05); }
+
+/* ═══════════════════════════════════════════════════════
+   INLINE TAB NAVIGATION
+══════════════════════════════════════════════════════════ */
+.ph-tabs {
+  display:flex; background:#fff;
+  border-top:2px solid var(--br); border-bottom:1px solid var(--br);
+  position:sticky; bottom:62px; z-index:100;
+  box-shadow:0 -2px 8px rgba(0,0,0,.04);
+}
+.ph-tab-btn {
+  flex:1; padding:13px 0; border:none; background:none;
+  font-size:13.5px; font-weight:700; color:var(--t2);
+  cursor:pointer; position:relative; transition:color .2s;
+}
+.ph-tab-btn:hover { color:var(--g); }
+.ph-tab-btn.active { color:var(--g); }
+.ph-tab-btn.active::after {
+  content:''; position:absolute; bottom:0; left:15%; right:15%;
+  height:3px; background:var(--g); border-radius:10px 10px 0 0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   TAB PANELS
+══════════════════════════════════════════════════════════ */
+.ph-panel { padding:14px; background:#fff; min-height:160px; }
+.ph-panel.hidden { display:none; }
+
+/* Commentary feed */
+.ph-comm-feed { max-height:350px; overflow-y:auto; }
+.ph-comm-item {
+  display:flex; gap:12px; padding:12px 0;
+  border-bottom:1px solid var(--sf);
+  animation:fadeIn .25s ease;
+}
+.ph-comm-item:last-child { border-bottom:none; }
+.ph-comm-left {
+  display:flex; flex-direction:column; align-items:center;
+  flex-shrink:0; width:44px;
+}
+.ph-comm-chip {
+  width:30px; height:30px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:800;
+}
+.ph-comm-over { font-size:10px; color:var(--t2); font-weight:600; margin-top:3px; }
+.ph-comm-right { flex:1; }
+.ph-comm-head { font-size:13px; font-weight:800; color:var(--t1); margin-bottom:2px; }
+.ph-comm-desc { font-size:12px; color:var(--t2); margin:0; line-height:1.45; }
+
+/* Scorecard panel */
+.ph-sc-section { margin-bottom:16px; }
+.ph-sc-label {
+  font-size:10px; font-weight:800; color:var(--t2);
+  text-transform:uppercase; letter-spacing:.5px;
+  display:flex; align-items:center; gap:6px;
+  padding-bottom:8px; border-bottom:1.5px solid var(--sf);
+  margin-bottom:0;
+}
+.ph-sc-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+.ph-sc-table th {
+  font-size:10px; font-weight:700; color:var(--t2); text-transform:uppercase;
+  padding:7px 6px; text-align:center; background:var(--sf);
+  border-bottom:1px solid var(--br);
+}
+.ph-sc-table th:first-child { text-align:left; }
+.ph-sc-table td {
+  padding:8px 6px; text-align:center;
+  border-bottom:1px solid var(--sf); font-weight:600; color:var(--t1);
+}
+.ph-sc-table td:first-child { text-align:left; }
+.ph-sc-table tr:last-child td { border-bottom:none; }
+.ph-sc-table tr.batting-active td:first-child { color:var(--g); font-weight:800; }
+.ph-sc-table tr.bowler-active td:first-child  { color:var(--b); font-weight:800; }
+
+/* Extras / summary bar */
+.ph-summary-bar {
+  background:var(--sf); border:1px solid var(--br); border-radius:10px;
+  padding:10px 14px; display:flex; justify-content:space-between;
+  align-items:center; margin-bottom:14px;
+}
+.ph-summary-left { font-size:12px; font-weight:700; color:var(--t2); }
+.ph-summary-score { font-size:14px; font-weight:800; color:var(--t1); }
+.ph-extras-badge {
+  background:rgba(234,67,53,.1); color:var(--r);
+  font-size:11px; font-weight:700; padding:3px 8px;
+  border-radius:20px; border:1px solid rgba(234,67,53,.25);
+}
+
+/* FOW & Partnerships */
+.ph-fow-row,.ph-part-row {
+  display:flex; justify-content:space-between;
+  padding:8px 0; border-bottom:1px solid var(--sf);
+  font-size:12.5px; color:var(--t1); font-weight:600;
+}
+.ph-fow-row:last-child,.ph-part-row:last-child { border-bottom:none; }
+
+/* Analytics */
+.ph-analytics-title {
+  font-size:11px; font-weight:800; color:var(--t2);
+  text-transform:uppercase; letter-spacing:.5px;
+  display:flex; align-items:center; gap:8px; margin-bottom:12px;
+}
+.ph-analytics-title::after { content:''; flex:1; height:1px; background:var(--br); }
+
+.ph-prob-bar {
+  display:flex; height:10px; border-radius:5px; overflow:hidden; margin:8px 0 4px;
+}
+.ph-prob-t1 { background:var(--b); transition:width .5s ease; }
+.ph-prob-t2 { background:var(--r); transition:width .5s ease; }
+.ph-prob-labels { display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--t2); }
+
+.ph-chart-card {
+  background:var(--sf); border:1px solid var(--br);
+  border-radius:12px; padding:12px; margin-bottom:14px;
+}
+.ph-chart-title {
+  font-size:11px; font-weight:800; color:var(--t2);
+  text-transform:uppercase; text-align:center; margin-bottom:8px; letter-spacing:.4px;
+}
+.ph-chart-svg {
+  width:100%; height:auto; display:block;
+  background:#fff; border-radius:8px; border:1px solid var(--br);
+}
+
+.ph-mvp-card {
+  background:linear-gradient(135deg,rgba(15,157,88,.06) 0%,rgba(26,115,232,.06) 100%);
+  border:1px solid rgba(15,157,88,.2); border-radius:12px;
+  padding:14px; display:flex; align-items:center; gap:12px; margin-bottom:14px;
+}
+.ph-mvp-photo { width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid var(--g); }
+.ph-mvp-tag { font-size:9.5px; font-weight:800; color:var(--g); text-transform:uppercase; letter-spacing:.5px; }
+.ph-mvp-name { font-size:14px; font-weight:800; color:var(--t1); margin:2px 0; }
+.ph-mvp-stats { font-size:11px; color:var(--t2); font-weight:600; }
+
+.ph-proj-row { display:flex; gap:10px; margin-bottom:14px; }
+.ph-proj-box {
+  flex:1; background:var(--sf); border:1px solid var(--br);
+  border-radius:10px; padding:10px 12px; text-align:center;
+}
+.ph-proj-label { font-size:9.5px; font-weight:700; color:var(--t2); text-transform:uppercase; letter-spacing:.4px; display:block; margin-bottom:3px; }
+.ph-proj-val { font-size:18px; font-weight:800; color:var(--t1); }
+
+/* Info panel */
+.ph-info-table { width:100%; border-collapse:collapse; font-size:13px; }
+.ph-info-table td { padding:10px 0; border-bottom:1px solid var(--sf); vertical-align:top; }
+.ph-info-table td:first-child { color:var(--t2); font-weight:700; width:42%; }
+.ph-info-table td:last-child { color:var(--t1); font-weight:600; }
+.ph-info-table tr:last-child td { border-bottom:none; }
+
+/* ═══════════════════════════════════════════════════════
+   BACKWARD-COMPATIBLE ALIASES
+   scoreboard.js injects these class names directly —
+   they must be styled here since play.html is an AJAX fragment.
+══════════════════════════════════════════════════════════ */
+
+/* CSS Custom-property aliases used by scoreboard.js inline styles */
+:root {
+  --live-green:          #0F9D58;
+  --live-blue:           #1A73E8;
+  --live-red:            #EA4335;
+  --live-orange:         #FBBC05;
+  --live-bg:             #FFFFFF;
+  --live-surface:        #F8F9FA;
+  --live-text-primary:   #202124;
+  --live-text-secondary: #5F6368;
+  --live-border:         #E8EAED;
+}
+
+/* Ball outcome chip — used by scoreboard.js line 321 */
+.ball-outcome-chip {
+  width:30px; height:30px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:800; flex-shrink:0;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  transition:transform .1s;
+}
+.ball-outcome-chip.dot      { background:#e8eaed; color:#5f6368; }
+.ball-outcome-chip.runs-123 { background:rgba(26,115,232,.1); color:#1A73E8; border:1.5px solid rgba(26,115,232,.3); }
+.ball-outcome-chip.four     { background:rgba(15,157,88,.12); color:#0F9D58; border:1.5px solid rgba(15,157,88,.3); }
+.ball-outcome-chip.six      { background:rgba(15,157,88,.22); color:#086638; border:1.5px solid #0b8040; font-size:12px; font-weight:900; }
+.ball-outcome-chip.wicket   { background:rgba(234,67,53,.12); color:#EA4335; border:1.5px solid rgba(234,67,53,.4); font-weight:900; }
+.ball-outcome-chip.wide     { background:rgba(251,188,5,.15); color:#b06000; border:1.5px solid #FBBC05; }
+.ball-outcome-chip.noball   { background:rgba(251,188,5,.25); color:#7b4b00; border:1.5px solid #f59e0b; }
+.ball-outcome-chip.bye,.ball-outcome-chip.lb { background:rgba(100,116,139,.1); color:#475569; border:1.5px solid rgba(100,116,139,.3); }
+
+/* Commentary feed items — used by updateCommentaryTab() */
+.comm-feed-item {
+  display:flex; gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid #F8F9FA;
+  animation:fadeIn .25s ease;
+}
+.comm-feed-item:last-child { border-bottom:none; }
+.comm-item-left {
+  display:flex; flex-direction:column; align-items:center;
+  flex-shrink:0; width:46px;
+}
+.comm-over-number {
+  font-size:12px; font-weight:800; color:#5F6368; margin-bottom:4px;
+}
+.comm-item-right { flex:1; }
+.comm-event-headline {
+  font-size:13px; font-weight:800; color:#202124; margin-bottom:3px;
+}
+.comm-event-desc {
+  font-size:12px; color:#5F6368; margin:0; line-height:1.45;
+}
+
+/* FOW & Partnerships rows — used by updateScorecardTab() */
+.detail-list-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:8px 0; border-bottom:1px solid #F8F9FA;
+  font-size:12.5px; color:#202124; font-weight:600;
+}
+.detail-list-row:last-child { border-bottom:none; }
+
+/* Fade-in animation alias (used by commentary items) */
+.animate-fade-in { animation:fadeIn .3s ease both; }
+
+/* Striker star indicator — scoreboard.js line 180 */
+.striker-indicator-star {
+  color:#FBBC05; font-size:8px; margin-left:3px;
+  vertical-align:middle; display:inline;
+}
+
+/* Animate pulse — scoreboard.js line 975 (info status) */
+@keyframes animPulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+.animate-pulse { animation:animPulse 2s ease infinite; }
+
+/* Utility */
+.d-none { display:none !important; }
+
+</style>
+
+<!-- ══════════════════════════════════════
+     MAIN WRAPPER
+══════════════════════════════════════ -->
+<div class="ld">
+
+  <!-- TOP HEADER -->
+  <div class="ph-header">
+    <button class="ph-back-btn" onclick="loadHome()" title="Back">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <div class="ph-header-center">
+      <h5 class="ph-title" id="dash-match-title">Live Match</h5>
+      <p class="ph-subtitle" id="dash-match-subtitle">T20 &bull; Match</p>
+    </div>
+  </div>
+
+  <!-- SCORE HERO CARD -->
+  <div class="ph-hero">
+    <!-- Teams Row -->
+    <div class="ph-teams-row">
+      <div class="ph-team-side">
+        <div id="team1-logo-container" class="ph-logo-container">
+          <div id="team1-logo-fallback" class="ph-logo-fallback">T1</div>
+          <img id="team1-logo" class="ph-team-logo d-none" alt="T1">
+        </div>
+        <h6 id="team1-name-display" class="ph-team-name">Team 1</h6>
+      </div>
+
+      <div class="ph-vs-badge">VS</div>
+
+      <div class="ph-team-side">
+        <div id="team2-logo-container" class="ph-logo-container">
+          <div id="team2-logo-fallback" class="ph-logo-fallback">T2</div>
+          <img id="team2-logo" class="ph-team-logo d-none" alt="T2">
+        </div>
+        <h6 id="team2-name-display" class="ph-team-name">Team 2</h6>
+      </div>
+    </div>
+
+    <!-- Score Display Block -->
+    <div class="ph-score-block">
+      <div class="ph-batting-label d-none" id="teamBatted">
+        <span id="teamBattedNameScoreWicket"></span>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:center;gap:6px;margin-bottom:2px;">
+        <span id="teamName" class="d-none" style="font-size:18px;font-weight:700;color:rgba(255,255,255,.85);"></span>
+        <span id="scoreAndWicket" class="ph-score-main">0/0</span>
+      </div>
+      <div class="ph-overs-text" id="showOver">Overs: 0.0</div>
+      <div class="ph-rates-row">
+        <span class="ph-rate-item">CRR &nbsp;<span class="ph-rate-val" id="val-crr">0.00</span></span>
+        <span class="ph-rate-item d-none" id="rrr-display-wrapper">RRR &nbsp;<span class="ph-rate-val" id="val-rrr">0.00</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERDICT STRIP -->
+  <div class="ph-verdict-strip" id="match-verdict-card">
+    <p class="ph-verdict-text" id="verdict">Match just started — Good luck!</p>
+  </div>
+
+  <!-- ACTIVE PLAYERS -->
+  <div class="ph-players-card">
+    <!-- Batting -->
+    <div class="ph-section-title"><i class="fas fa-baseball-bat-ball" style="color:#0F9D58;margin-right:5px;"></i>Batting</div>
+    <table class="ph-player-table">
+      <colgroup>
+        <col style="width:36%">
+        <col style="width:13%">
+        <col style="width:13%">
+        <col style="width:13%">
+        <col style="width:13%">
+        <col style="width:12%">
+      </colgroup>
+      <thead>
+        <tr class="ph-player-hdr">
+          <th class="ph-th-l">Batsman</th>
+          <th class="ph-th-c">R</th>
+          <th class="ph-th-c">B</th>
+          <th class="ph-th-c">4s</th>
+          <th class="ph-th-c">6s</th>
+          <th class="ph-th-r">SR</th>
+        </tr>
+      </thead>
+      <tbody id="batsman1">
+        <tr>
+          <td class="ph-td-l ph-sel">Select Striker</td>
+          <td class="ph-td-c" colspan="5">—</td>
+        </tr>
+      </tbody>
+      <tbody id="batsman2">
+        <tr>
+          <td class="ph-td-l ph-sel">Select Non-Striker</td>
+          <td class="ph-td-c" colspan="5">—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Bowling -->
+    <div class="ph-section-title" style="margin-top:4px;border-top:2px solid var(--br);">
+      <i class="fas fa-baseball" style="color:#1A73E8;margin-right:5px;"></i>Bowling
+    </div>
+    <table class="ph-player-table">
+      <colgroup>
+        <col style="width:36%">
+        <col style="width:13%">
+        <col style="width:13%">
+        <col style="width:13%">
+        <col style="width:13%">
+        <col style="width:12%">
+      </colgroup>
+      <thead>
+        <tr class="ph-player-hdr">
+          <th class="ph-th-l">Bowler</th>
+          <th class="ph-th-c">O</th>
+          <th class="ph-th-c">R</th>
+          <th class="ph-th-c">M</th>
+          <th class="ph-th-c">W</th>
+          <th class="ph-th-r">Eco</th>
+        </tr>
+      </thead>
+      <tbody id="bowler">
+        <tr>
+          <td class="ph-td-l ph-sel">Select Bowler</td>
+          <td class="ph-td-c" colspan="5">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- THIS OVER CHIPS -->
+  <div class="ph-over-card">
+    <span class="ph-over-label">This Over</span>
+    <div class="ph-chips-row" id="over">
+      <!-- filled dynamically -->
+    </div>
+  </div>
+
+  <!-- SCORING PANEL -->
+  <div class="ph-scoring-card score-counter">
+    <!-- Row 1: Runs 0-6 -->
+    <div class="ph-row1">
+      <button type="button" class="ph-btn-run" onclick="regularRunsCount('0')">0</button>
+      <button type="button" class="ph-btn-run" onclick="regularRunsCount('1')">1</button>
+      <button type="button" class="ph-btn-run" onclick="regularRunsCount('2')">2</button>
+      <button type="button" class="ph-btn-run" onclick="regularRunsCount('3')">3</button>
+      <button type="button" class="ph-btn-run" onclick="regularRunsCount('4')" style="background:linear-gradient(135deg,#0F9D58,#0b8040);">4</button>
+      <button type="button" class="ph-btn-run" onclick="regularRunsCount('6')" style="background:linear-gradient(135deg,#0B6E3B,#064d28);font-size:20px;">6</button>
+    </div>
+
+    <!-- Row 2: Extras & Wicket -->
+    <div class="ph-row2">
+      <button type="button" class="ph-btn-act wkt" data-bs-toggle="modal" data-bs-target="#wicket-selector-modal">W</button>
+      <button type="button" class="ph-btn-act wd"  onclick="wideBallModal()">Wd</button>
+      <button type="button" class="ph-btn-act nb"  onclick="noBallModal()">Nb</button>
+      <button type="button" class="ph-btn-act lb"  data-bs-toggle="modal" data-bs-target="#leg-bye">Lb</button>
+      <button type="button" class="ph-btn-act bye" data-bs-toggle="modal" data-bs-target="#bye">Bye</button>
+    </div>
+
+    <!-- Row 3: Undo & Over Complete -->
+    <div class="ph-row3">
+      <button type="button" class="ph-btn-ctrl ph-btn-undo" onclick="handleUndo()">
+        <i class="fas fa-rotate-left"></i> Undo
+      </button>
+      <button type="button" class="ph-btn-ctrl ph-btn-over" onclick="triggerOverComplete()">
+        <i class="fas fa-circle-check"></i> Over Complete
+      </button>
+    </div>
+  </div>
+
+  <!-- ── TAB NAVIGATION ── -->
+  <div class="ph-tabs" id="ph-tabs-bar">
+    <button type="button" class="ph-tab-btn active" id="tab-btn-commentary" onclick="switchDashboardTab('commentary')">
+      <i class="fas fa-comment-dots" style="margin-right:4px;"></i>Commentary
+    </button>
+    <button type="button" class="ph-tab-btn" id="tab-btn-scorecard" onclick="switchDashboardTab('scorecard')">
+      <i class="fas fa-list-ol" style="margin-right:4px;"></i>Scorecard
+    </button>
+    <button type="button" class="ph-tab-btn" id="tab-btn-info" onclick="switchDashboardTab('info')">
+      <i class="fas fa-circle-info" style="margin-right:4px;"></i>Info
+    </button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PANEL 1: COMMENTARY
+  ══════════════════════════════════════ -->
+  <div class="ph-panel" id="panel-commentary">
+    <div class="ph-comm-feed" id="dashboard-commentary-list">
+      <div style="text-align:center;padding:32px 0;color:var(--t2);font-size:13px;font-weight:600;">
+        <i class="fas fa-comment-dots" style="font-size:28px;opacity:.3;display:block;margin-bottom:8px;"></i>
+        No commentary yet — score the first ball!
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PANEL 2: SCORECARD
+  ══════════════════════════════════════ -->
+  <div class="ph-panel hidden" id="panel-scorecard">
+
+    <!-- Summary bar -->
+    <div class="ph-summary-bar">
+      <div>
+        <div class="ph-summary-left">Score Summary</div>
+        <div class="ph-summary-score" id="dash-score-summary-text">0/0 &bull; 0.0 Overs</div>
+      </div>
+      <span class="ph-extras-badge" id="dash-extras-badge">Extras: 0</span>
+    </div>
+
+    <!-- Batting table -->
+    <div class="ph-sc-section">
+      <div class="ph-sc-label"><i class="fas fa-baseball-bat-ball" style="color:#0F9D58;"></i> Batting</div>
+      <table class="ph-sc-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;">Batter</th>
+            <th>Status</th>
+            <th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th>
+          </tr>
+        </thead>
+        <tbody id="dash-batting-tbody">
+          <tr><td colspan="7" style="text-align:center;color:var(--t2);padding:12px;">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bowling table -->
+    <div class="ph-sc-section">
+      <div class="ph-sc-label"><i class="fas fa-baseball" style="color:#1A73E8;"></i> Bowling</div>
+      <table class="ph-sc-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;">Bowler</th>
+            <th>O</th><th>R</th><th>M</th><th>W</th><th>Eco</th>
+          </tr>
+        </thead>
+        <tbody id="dash-bowling-tbody">
+          <tr><td colspan="6" style="text-align:center;color:var(--t2);padding:12px;">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Fall of Wickets -->
+    <div class="ph-sc-section">
+      <div class="ph-sc-label"><i class="fas fa-circle-nodes" style="color:var(--y);"></i> Fall of Wickets</div>
+      <div id="dash-fow-list" style="background:var(--sf);border-radius:10px;padding:8px 12px;">
+        <div style="color:var(--t2);font-size:12.5px;text-align:center;padding:8px;">No wickets fallen yet.</div>
+      </div>
+    </div>
+
+    <!-- Partnerships -->
+    <div class="ph-sc-section">
+      <div class="ph-sc-label"><i class="fas fa-handshake" style="color:var(--b);"></i> Partnerships</div>
+      <div id="dash-partnerships-list" style="background:var(--sf);border-radius:10px;padding:8px 12px;">
+        <div style="color:var(--t2);font-size:12.5px;text-align:center;padding:8px;">—</div>
+      </div>
+    </div>
+
+    <!-- Advanced Analytics -->
+    <div style="margin-top:20px;padding-top:16px;border-top:2px solid var(--sf);">
+      <div class="ph-analytics-title"><i class="fas fa-chart-pie"></i> Advanced Analytics</div>
+
+      <!-- Win Probability -->
+      <div style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--t1);margin-bottom:4px;">
+          <span id="win-team1-label">Team A</span>
+          <span style="color:var(--t2);">Win Probability</span>
+          <span id="win-team2-label">Team B</span>
+        </div>
+        <div class="ph-prob-bar">
+          <div class="ph-prob-t1" id="prob-team1" style="width:50%;"></div>
+          <div class="ph-prob-t2" id="prob-team2" style="width:50%;"></div>
+        </div>
+        <div class="ph-prob-labels">
+          <span id="prob-team1-val">50%</span>
+          <span id="prob-team2-val">50%</span>
+        </div>
+      </div>
+
+      <!-- Projected Scores -->
+      <div class="ph-proj-row">
+        <div class="ph-proj-box">
+          <span class="ph-proj-label">Projected (CRR)</span>
+          <span class="ph-proj-val" id="projected-crr-val">—</span>
+        </div>
+        <div class="ph-proj-box">
+          <span class="ph-proj-label">Projected (@8 RPO)</span>
+          <span class="ph-proj-val" id="projected-8rpo-val">—</span>
+        </div>
+      </div>
+
+      <!-- MVP -->
+      <div class="ph-mvp-card">
+        <img id="mvp-avatar"
+             src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&h=100&q=80"
+             class="ph-mvp-photo" alt="MVP">
+        <div>
+          <div class="ph-mvp-tag">MVP Prediction</div>
+          <div class="ph-mvp-name" id="mvp-player-name">Imran Khan</div>
+          <div class="ph-mvp-stats" id="mvp-stats-desc">Impact Score: 125 &bull; Spell: 3.2-0-25-1</div>
+        </div>
+      </div>
+
+      <!-- Wagon Wheel -->
+      <div class="ph-chart-card">
+        <div class="ph-chart-title">Wagon Wheel</div>
+        <svg class="ph-chart-svg" viewBox="0 0 200 200" id="wagon-wheel-svg">
+          <circle cx="100" cy="100" r="90" fill="#e8f5e9" opacity=".5"/>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#2e7d32" stroke-width="2"/>
+          <circle cx="100" cy="100" r="60" fill="none" stroke="#c8e6c9" stroke-width="1" stroke-dasharray="4,4"/>
+          <rect x="94" y="78" width="12" height="44" fill="#f5f5f5" stroke="#8d6e63" stroke-width="1.5"/>
+          <g id="wagon-shots-lines"></g>
+        </svg>
+      </div>
+
+      <!-- Manhattan Graph -->
+      <div class="ph-chart-card">
+        <div class="ph-chart-title">Manhattan Graph (Runs per Over)</div>
+        <svg class="ph-chart-svg" viewBox="0 0 200 120" id="manhattan-svg">
+          <line x1="20" y1="100" x2="190" y2="100" stroke="#ccc" stroke-width="1.5"/>
+          <line x1="20" y1="10"  x2="20"  y2="100" stroke="#ccc" stroke-width="1.5"/>
+          <line x1="20" y1="70"  x2="190" y2="70"  stroke="#f0f0f0" stroke-width="1"/>
+          <line x1="20" y1="40"  x2="190" y2="40"  stroke="#f0f0f0" stroke-width="1"/>
+          <g id="manhattan-bars"></g>
+        </svg>
+      </div>
+
+      <!-- Worm Graph -->
+      <div class="ph-chart-card">
+        <div class="ph-chart-title">Worm Graph (Cumulative Runs)</div>
+        <svg class="ph-chart-svg" viewBox="0 0 200 120" id="worm-svg">
+          <line x1="20" y1="100" x2="190" y2="100" stroke="#ccc" stroke-width="1.5"/>
+          <line x1="20" y1="10"  x2="20"  y2="100" stroke="#ccc" stroke-width="1.5"/>
+          <line x1="20" y1="70"  x2="190" y2="70"  stroke="#f0f0f0" stroke-width="1"/>
+          <line x1="20" y1="40"  x2="190" y2="40"  stroke="#f0f0f0" stroke-width="1"/>
+          <path id="worm-line-team1" d="" fill="none" stroke="#1A73E8" stroke-width="2.5" stroke-linecap="round"/>
+          <path id="worm-line-team2" d="" fill="none" stroke="#EA4335" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div><!-- /panel-scorecard -->
+
+  <!-- ══════════════════════════════════════
+       PANEL 3: INFO
+  ══════════════════════════════════════ -->
+  <div class="ph-panel hidden" id="panel-info">
+    <div style="font-size:10px;font-weight:800;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;">
+      <i class="fas fa-circle-info" style="color:var(--b);margin-right:5px;"></i>Match Information
+    </div>
+    <table class="ph-info-table" id="dash-info-tbody">
+      <tr><td>Tournament</td><td id="dash-info-tournament">—</td></tr>
+      <tr><td>Match Type</td><td id="dash-info-matchtype">T20</td></tr>
+      <tr><td>Venue</td><td id="dash-info-venue">—</td></tr>
+      <tr><td>Date &amp; Time</td><td id="dash-info-datetime">—</td></tr>
+      <tr><td>Umpires</td><td id="dash-info-umpires">2 Umpires</td></tr>
+      <tr><td>Toss Winner</td><td id="dash-info-toss-won">—</td></tr>
+      <tr><td>Toss Decision</td><td id="dash-info-toss-decision">—</td></tr>
+      <tr><td>Target</td><td id="dash-info-target">—</td></tr>
+      <tr><td>Organizer</td><td id="dash-info-organizer">Tournament Committee</td></tr>
+      <tr><td>Scorer</td><td id="dash-info-scorer">—</td></tr>
+      <tr><td>Status</td><td id="dash-info-status"><span style="color:var(--g);font-weight:700;">Running</span></td></tr>
+    </table>
+  </div>
+
+</div><!-- /.ld -->
+
+<!-- ══════════════════════════════════════
+     MODALS  (unchanged from original)
+══════════════════════════════════════ -->
+
+<!-- Unified Wicket Selector -->
+<div class="modal fade" id="wicket-selector-modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow-lg">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="fas fa-skull-crossbones text-danger me-2"></i>Wicket Type</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body py-3">
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-outline-danger py-2 rounded-3 fw-bold" data-bs-dismiss="modal" onclick="dismiss('bowled')">Bowled</button>
+          <button type="button" class="btn btn-outline-danger py-2 rounded-3 fw-bold" data-bs-dismiss="modal" onclick="dismiss('lbw')">LBW (Leg Before Wicket)</button>
+          <button type="button" class="btn btn-outline-danger py-2 rounded-3 fw-bold" data-bs-dismiss="modal" onclick="caughtOut()">Caught</button>
+          <button type="button" class="btn btn-outline-danger py-2 rounded-3 fw-bold" data-bs-dismiss="modal" onclick="stumpedOut()">Stumped</button>
+          <button type="button" class="btn btn-outline-danger py-2 rounded-3 fw-bold" data-bs-dismiss="modal" onclick="runOutModal()">Run Out</button>
+          <button type="button" class="btn btn-outline-danger py-2 rounded-3 fw-bold" data-bs-dismiss="modal" onclick="dismiss('hw')">Hit Wicket</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bye Modal -->
+<div class="modal fade" tabindex="-1" id="bye">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Extras: Bye</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body py-3">
+        <div class="d-flex justify-content-around my-2">
+          <div class="form-check"><input class="form-check-input" type="radio" name="b_rb" value="1" id="oneB" checked><label class="form-check-label fw-bold" for="oneB">1 Bye</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="b_rb" value="2" id="twoB"><label class="form-check-label fw-bold" for="twoB">2 Byes</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="b_rb" value="3" id="threeB"><label class="form-check-label fw-bold" for="threeB">3 Byes</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="b_rb" value="4" id="fourB"><label class="form-check-label fw-bold" for="fourB">4 Byes</label></div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-danger w-100 rounded-pill fw-bold" data-bs-dismiss="modal" onclick="byeCount()">Apply Bye</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leg Bye Modal -->
+<div class="modal fade" tabindex="-1" id="leg-bye">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Extras: Leg Bye</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body py-3">
+        <div class="d-flex justify-content-around my-2">
+          <div class="form-check"><input class="form-check-input" type="radio" name="lb_rb" value="1" id="oneLb" checked><label class="form-check-label fw-bold" for="oneLb">1 Lb</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="lb_rb" value="2" id="twoLb"><label class="form-check-label fw-bold" for="twoLb">2 Lbs</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="lb_rb" value="3" id="threeLb"><label class="form-check-label fw-bold" for="threeLb">3 Lbs</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="lb_rb" value="4" id="fourLb"><label class="form-check-label fw-bold" for="fourLb">4 Lbs</label></div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-danger w-100 rounded-pill fw-bold" data-bs-dismiss="modal" onclick="legByeCount()">Apply Leg-Bye</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stumped Out -->
+<div class="modal fade" tabindex="-1" id="stumped-out">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0"><h5 class="modal-title fw-bold">Dismissal: Stumped</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body py-2">
+        <label class="form-label fw-semibold text-secondary">Stumped By (Wicket Keeper)</label>
+        <select class="form-select" id="stumpedByOption"></select>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-danger w-100 rounded-pill fw-bold" id="stumpedBy" data-bs-dismiss="modal">Confirm Stumped</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Caught Out -->
+<div class="modal fade" tabindex="-1" id="caught-out">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Dismissal: Caught</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body py-3">
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">Who Got Out?</label><select class="form-select" id="whoGotOutOption_c"></select></div>
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">Fielder (Caught By)</label><select class="form-select" id="caughtByOption"></select></div>
+        <div class="mb-2">
+          <label class="form-label fw-semibold text-secondary">End Choice</label>
+          <select class="form-select" id="onWhichEnd_c">
+            <option value="keeperEnd">Keeper's End (Batsmen Crossed: No)</option>
+            <option value="bowlerEnd">Bowler's End (Batsmen Crossed: Yes)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-danger w-100 rounded-pill fw-bold" id="caughtBy" data-bs-dismiss="modal">Confirm Caught</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Run Out -->
+<div class="modal fade" tabindex="-1" id="run-out">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Dismissal: Run Out</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body py-3">
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">Runs Completed</label><select class="form-select" id="runsTaken_r"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+        <div class="mb-3 d-none" id="r_runs_from_div"><label class="form-label fw-semibold text-secondary">Runs Awarded To</label><select class="form-select" id="runsFrom_r"><option value="bat">Batsman</option><option value="bye">Extras: Bye</option><option value="lb">Extras: Leg-bye</option></select></div>
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">Who Got Run Out?</label><select class="form-select" id="whoGotOutOption_r"></select></div>
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">On Which End?</label><select class="form-select" id="onWhichEnd_r"><option value="keeperEnd">Keeper's End</option><option value="bowlerEnd">Bowler's End</option></select></div>
+        <div class="mb-2"><label class="form-label fw-semibold text-secondary">Fielder (Run Out By)</label><select class="form-select" id="runOutByOption_r"></select></div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-danger w-100 rounded-pill fw-bold" id="runOutBy" data-bs-dismiss="modal" onclick="runOut()">Confirm Run Out</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Wide Ball -->
+<div class="modal fade" tabindex="-1" id="wide-ball">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Extras: Wide Ball</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body py-3">
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">Additional Bye Runs</label><select class="form-select" id="wide_byes"><option value="0">0 (Just the wide run)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+        <div class="mb-2"><label class="form-label fw-semibold text-secondary">Dismissal (if any)</label><select class="form-select" id="wide_dismissal"><option value="no-wicket">None</option><option value="run-out">Run Out</option><option value="stumping">Stumped</option><option value="hit-wicket">Hit Wicket</option></select></div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-warning w-100 rounded-pill fw-bold text-dark" data-bs-dismiss="modal" onclick="wideBall()">Apply Wide</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Wide Ball Run Out -->
+<div class="modal fade" tabindex="-1" id="wide-ball-run-out">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Run Out (Wide Ball)</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body py-3">
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">Completed Runs</label><select class="form-select" id="runsTaken_wr"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">Runs From</label><select class="form-select" id="runsFrom_wr"><option value="bye">Bye</option></select></div>
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">Who Got Out?</label><select class="form-select" id="whoGotOutOption_wr"></select></div>
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">On Which End?</label><select class="form-select" id="onWhichEnd_wr"><option value="keeperEnd">Keeper's End</option><option value="bowlerEnd">Bowler's End</option></select></div>
+        <div class="mb-2"><label class="form-label fw-semibold text-secondary">Fielder (Run Out By)</label><select class="form-select" id="runOutByOption_wr"></select></div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-danger w-100 rounded-pill fw-bold" id="runOutBy_wr" data-bs-dismiss="modal" onclick="wideAndRunOut()">Confirm Run Out</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- No Ball -->
+<div class="modal fade" tabindex="-1" id="no-ball">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Extras: No Ball</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body py-3">
+        <div class="mb-3"><label class="form-label fw-semibold text-secondary">Runs Scored</label><select class="form-select" id="runsTaken_nb"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+        <div class="mb-3 d-none" id="nb_runs_from_div"><label class="form-label fw-semibold text-secondary">Runs Awarded To</label><select class="form-select" id="runsFrom_nb"><option value="bat">Batsman</option><option value="bye">Extras: Bye</option><option value="lb">Extras: Leg-bye</option></select></div>
+        <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="isRunOut"><label class="form-check-label fw-semibold" for="isRunOut">Run out occurred?</label></div>
+        <div class="mt-3 d-none" id="nb_who_got_out_div"><label class="form-label fw-semibold text-secondary">Who Got Out?</label><select class="form-select" id="whoGotOutOption_nb"></select></div>
+        <div class="mt-3 d-none" id="nb_on_which_end_div"><label class="form-label fw-semibold text-secondary">On Which End?</label><select class="form-select" id="onWhichEnd_nb"><option value="keeperEnd">Keeper's End</option><option value="bowlerEnd">Bowler's End</option></select></div>
+        <div class="mt-3 d-none" id="nb_run_out_by"><label class="form-label fw-semibold text-secondary">Fielder (Run Out By)</label><select class="form-select" id="runOutByOption_nb"></select></div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-warning w-100 rounded-pill fw-bold text-dark" id="noBallCount" data-bs-dismiss="modal" onclick="noBall()">Apply No Ball</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New Batsman -->
+<div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" id="new-batsman">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Choose New Batsman</h5></div>
+      <div class="modal-body py-3">
+        <div id="batting-modal-message" class="alert alert-warning py-2 small fw-semibold text-center mb-3"></div>
+        <label class="form-label fw-semibold text-secondary">Select from Bench</label>
+        <select class="form-select" id="newBatsman"></select>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-success w-100 rounded-pill fw-bold" data-bs-dismiss="modal" id="setnewBatsman">Place On Strike</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New Bowler -->
+<div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" id="new-bowler">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold">Select Bowler for Next Over</h5></div>
+      <div class="modal-body py-3">
+        <label class="form-label fw-semibold text-secondary">Select Bowler</label>
+        <select class="form-select" id="newBowler"></select>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-success w-100 rounded-pill fw-bold" data-bs-dismiss="modal" id="setNewBowler">Start Over</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Second Innings Modal -->
+<div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" id="second-innings-modal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold text-center w-100">Innings Finished! 🏏</h5></div>
+      <div class="modal-body py-4 text-center">
+        <div class="rounded-circle bg-success bg-opacity-10 text-success p-3 d-inline-flex mb-3" style="width:70px;height:70px;align-items:center;justify-content:center;">
+          <i class="fas fa-circle-check fa-3x"></i>
+        </div>
+        <div id="second-innings-message" class="h5 fw-bold text-dark"></div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-success w-100 rounded-pill fw-bold py-2" data-bs-dismiss="modal" id="proceed">Proceed to 2nd Innings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     INLINE JAVASCRIPT HOOKS
+══════════════════════════════════════ -->
+<script>
+/* Tab switcher — uses new ph-panel class names */
+function switchDashboardTab(tabName) {
+  document.querySelectorAll('.ph-tab-btn').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.getElementById('tab-btn-' + tabName);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  document.querySelectorAll('.ph-panel').forEach(p => p.classList.add('hidden'));
+  const activePanel = document.getElementById('panel-' + tabName);
+  if (activePanel) activePanel.classList.remove('hidden');
+}
+
+/* Undo last ball */
+function handleUndo() {
+  if (typeof window.undoLastBall === 'function') {
+    window.undoLastBall();
+  } else {
+    if (typeof loadScore === 'function') loadScore();
+  }
+}
+
+/* Trigger over complete → open new bowler modal */
+function triggerOverComplete() {
+  let match = JSON.parse(localStorage.getItem('match'));
+  if (match) {
+    if (typeof newBowler === 'function') newBowler();
+  }
+}
+
+/* Remap old class names used by scoreboard.js to new chip classes */
+/* Ball chip colour helper — called by run.js / scoreboard.js via `over` innerHTML */
+/* The existing run.js already uses ball-outcome-chip; add ph-chip aliases */
+document.addEventListener('DOMContentLoaded', () => {
+  // Keep dashboard-tab-pane compatibility for any legacy code
+  document.querySelectorAll('.dashboard-tab-pane').forEach(el => {
+    el.classList.add('ph-panel');
+    if (el.classList.contains('d-none')) { el.classList.add('hidden'); el.classList.remove('d-none'); }
+  });
+});
+</script>

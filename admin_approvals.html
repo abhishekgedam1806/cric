@@ -1,0 +1,62 @@
+<script>
+    document.querySelector("#admin-current-module").innerText = "Approvals Queue";
+</script>
+
+<div class="admin-card">
+    <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
+        <h5 class="admin-card-title mb-0">Platform Content Approvals</h5>
+        <ul class="nav nav-pills" id="approvals-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active small py-1.5 px-3 rounded-pill" id="teams-approval-tab" data-bs-toggle="pill" data-bs-target="#teams-approval" type="button" role="tab" aria-controls="teams-approval" aria-selected="true">
+                    Pending Teams
+                </button>
+            </li>
+            <li class="nav-item ms-2" role="presentation">
+                <button class="nav-link small py-1.5 px-3 rounded-pill" id="tournaments-approval-tab" data-bs-toggle="pill" data-bs-target="#tournaments-approval" type="button" role="tab" aria-controls="tournaments-approval" aria-selected="false">
+                    Pending Tournaments
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tab-content" id="approvals-tabs-content">
+        <!-- PENDING TEAMS TAB -->
+        <div class="tab-pane fade show active" id="teams-approval" role="tabpanel" aria-labelledby="teams-approval-tab">
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Team Details</th>
+                            <th>Captain Name</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-teams-tbody">
+                        <!-- Dynamically loaded -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PENDING TOURNAMENTS TAB -->
+        <div class="tab-pane fade" id="tournaments-approval" role="tabpanel" aria-labelledby="tournaments-approval-tab">
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Tournament Title</th>
+                            <th>Teams Limit</th>
+                            <th>Overs Limit</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-tournaments-tbody">
+                        <!-- Dynamically loaded -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

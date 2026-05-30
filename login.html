@@ -1,0 +1,138 @@
+<div class="auth-container animate-fade-in">
+	<div class="auth-card">
+		<!-- Step 1: Mobile & OTP Form -->
+		<div id="auth-step-mobile">
+			<!-- Logo and Tagline -->
+			<div class="text-center mb-4">
+				<img src="assets/images/logo.png" width="70" height="70" class="mb-3" alt="Logo">
+				<div class="auth-logo-title">
+					<span class="text-noobs">NOOB'S</span>
+					<span class="text-cricboard">CRICBOARD</span>
+				</div>
+				<h4 class="fw-bold mt-4 mb-1">Welcome Back!</h4>
+				<p class="text-muted small">Sign in to continue</p>
+			</div>
+
+			<!-- Mobile Number Input -->
+			<div class="mb-3">
+				<div class="auth-input-group">
+					<span class="input-group-text d-flex align-items-center" style="cursor: pointer;">
+						+91 <i class="fas fa-chevron-down ms-1" style="font-size: 10px; color: #6B7280;"></i>
+					</span>
+					<div style="width: 1.5px; height: 24px; background-color: #E5E7EB; margin: 0 4px;"></div>
+					<input type="tel" id="auth-mobile-input" class="form-control" placeholder="Enter mobile number" maxlength="10">
+				</div>
+			</div>
+
+			<!-- OTP Input Container (Hidden by default) -->
+			<div id="otp-input-container" class="mb-3 d-none">
+				<div class="d-flex justify-content-between align-items-center mb-2">
+					<label class="form-label fw-semibold text-secondary mb-0 small">Enter 4-Digit OTP</label>
+					<span class="text-danger small fw-bold" style="font-size: 11px;">Mock OTP: 1234</span>
+				</div>
+				<input type="text" id="auth-otp-input" class="form-control text-center fs-4 tracking-widest fw-bold border" placeholder="• • • •" maxlength="4" style="border-radius: 12px; height: 48px; border-color: #E5E7EB !important;">
+			</div>
+
+			<!-- Main Action Button -->
+			<button type="button" id="auth-main-btn" class="btn-auth-red w-100 mb-2" onclick="handleAuthSubmit()">Send OTP</button>
+			<button type="button" id="auth-cancel-btn" class="btn btn-link btn-sm text-secondary w-100 mb-2 d-none" onclick="resetAuthStep()">Back</button>
+
+			<!-- Divider -->
+			<div class="auth-or-divider">
+				<hr>
+				<span>or continue with</span>
+			</div>
+
+			<!-- Social Buttons -->
+			<button type="button" class="btn-auth-outline w-100 mb-2" onclick="handleSocialMock('Google')">
+				<i class="fab fa-google text-danger me-2"></i> Continue with Google
+			</button>
+			<button type="button" class="btn-auth-outline w-100 mb-3" onclick="handleSocialMock('Apple')">
+				<i class="fab fa-apple text-dark me-2"></i> Continue with Apple
+			</button>
+
+			<!-- Sign Up Redirect -->
+			<div class="text-center mt-4 small">
+				<span class="text-muted">New to Noob's Cricboard?</span>
+				<a href="javascript:void(0)" class="text-decoration-none fw-bold text-danger ms-1" onclick="showRegisterDirect()">Sign up</a>
+			</div>
+		</div>
+
+		<!-- Step 2: Register Profile Details -->
+		<div id="auth-step-profile" class="d-none">
+			<!-- Back Arrow Button -->
+			<div class="text-start mb-3">
+				<a href="javascript:void(0)" onclick="showLoginDirect()" class="text-dark fs-4 text-decoration-none">
+					<i class="fas fa-arrow-left"></i>
+				</a>
+			</div>
+
+			<div class="text-center mb-4">
+				<h4 class="fw-bold mt-2 mb-1">Create Your Account</h4>
+				<p class="text-muted small">Join Noob's Cricboard family</p>
+			</div>
+
+			<!-- Full Name -->
+			<div class="premium-auth-field">
+				<div class="field-icon-left">
+					<i class="fas fa-user"></i>
+				</div>
+				<label>Full Name</label>
+				<input type="text" id="profile-name-input" placeholder="Enter your full name">
+			</div>
+
+			<!-- Mobile Number -->
+			<div class="premium-auth-field">
+				<div class="field-icon-left">
+					<i class="fas fa-phone"></i>
+				</div>
+				<label>Mobile Number</label>
+				<div class="d-flex align-items-center mt-1">
+					<span class="d-flex align-items-center fw-bold text-dark me-2" style="font-size: 14px; cursor: pointer;">
+						+91 <i class="fas fa-chevron-down ms-1" style="font-size: 9px; color: #6B7280;"></i>
+					</span>
+					<div style="width: 1.5px; height: 16px; background-color: #E5E7EB; margin-right: 8px;"></div>
+					<input type="tel" id="profile-mobile-input" placeholder="Enter mobile number" maxlength="10" style="font-size: 14px; font-weight: 500;">
+				</div>
+			</div>
+
+			<!-- Email Address -->
+			<div class="premium-auth-field">
+				<div class="field-icon-left">
+					<i class="fas fa-envelope"></i>
+				</div>
+				<label>Email (Optional)</label>
+				<input type="email" id="profile-email-input" placeholder="Enter your email">
+			</div>
+
+			<!-- Profile Photo -->
+			<div class="premium-auth-field">
+				<div class="field-icon-left">
+					<i class="fas fa-user-circle"></i>
+				</div>
+				<label>Profile Photo</label>
+				<input type="text" id="profile-image-input" placeholder="Upload your photo">
+				<div class="field-icon-right">
+					<i class="fas fa-camera"></i>
+				</div>
+			</div>
+
+			<!-- Register OTP Input Container (Hidden by default) -->
+			<div id="register-otp-container" class="mb-4 d-none">
+				<div class="d-flex justify-content-between align-items-center mb-2">
+					<label class="form-label fw-semibold text-secondary mb-0 small" style="font-size: 11px;">Enter 4-Digit OTP</label>
+					<span class="text-danger small fw-bold" style="font-size: 11px;">Mock OTP: 1234</span>
+				</div>
+				<input type="text" id="register-otp-input" class="form-control text-center fs-5 tracking-widest fw-bold border" placeholder="• • • •" maxlength="4" style="border-radius: 12px; height: 48px; border-color: #E5E7EB !important;">
+			</div>
+
+			<!-- Action Button -->
+			<button type="button" id="profile-main-btn" class="btn-auth-red w-100" onclick="handleRegisterSubmit()">Send OTP</button>
+		</div>
+	</div>
+
+	<!-- Bottom Terms -->
+	<p class="text-muted small text-center mt-4" style="max-width: 300px; font-size: 11px; line-height: 1.4;">
+		By continuing, you agree to our <a href="javascript:void(0)" class="text-decoration-none text-danger fw-semibold">Terms & Conditions</a> and <a href="javascript:void(0)" class="text-decoration-none text-danger fw-semibold">Privacy Policy</a>
+	</p>
+</div>
